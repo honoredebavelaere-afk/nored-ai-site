@@ -23,7 +23,7 @@ const beforeItems = [
 ];
 
 const afterItems = [
-  { icon: Workflow, text: "n8n orchestre tout en arriere-plan" },
+  { icon: Workflow, text: "L'IA orchestre tout en arriere-plan" },
   { icon: Database, text: "Donnees synchronisees en temps reel" },
   { icon: Zap, text: "Actions declenchees automatiquement" },
   { icon: CheckCircle2, text: "CRM toujours a jour, zero effort" },
@@ -160,8 +160,8 @@ export default function BeforeAfterSplit() {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.4, ease }}
         >
-          Pas de solution sur etagere. J&apos;architecture vos flux sur n8n et Supabase
-          pour une souverainete totale de vos donnees commerciales.
+          Pas de solution sur etagere. Chaque deploiement est concu sur mesure,
+          avec une souverainete totale de vos donnees commerciales.
         </motion.p>
       </div>
     </section>

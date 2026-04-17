@@ -30,12 +30,12 @@ export default function AboutPage() {
           </div>
           <div>
             <p className="text-text-tertiary text-sm mb-4">Fondateur de nored AI</p>
-            <h1 className="text-3xl md:text-4xl heading-display mb-4">Honore — nored AI</h1>
+            <h1 className="text-3xl md:text-4xl heading-display mb-4">Honor&eacute; Debavelaere — nored AI</h1>
             <p className="text-text-secondary leading-relaxed text-lg max-w-lg">
-              Base en Ecosse (Glasgow Caledonian University), specialise en automatisation
-              commerciale avec n8n et l&apos;IA. Je construis des systemes qui liberent
-              les equipes de vente du travail administratif repetitif.
-              nored, c&apos;est l&apos;agence specialisee en automatisation IA pour les PME B2B.
+              Fondateur de nored AI, specialise en automatisation commerciale avec l&apos;IA.
+              J&apos;aide les directeurs commerciaux de PME B2B a recuperer 2h de temps de vente
+              par commercial et par jour en automatisant le CRM, les follow-ups et les devis.
+              Deploiement en 5 a 10 jours, sur vos outils existants.
             </p>
           </div>
         </div>

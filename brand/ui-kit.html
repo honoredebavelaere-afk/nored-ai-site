@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Kit — NORED AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2040C0;
+      --dark: #08091A;
+      --light: #EEF1F9;
+      --accent: #4B72E8;
+      --white: #FFFFFF;
+      --font-display: 'Barlow Condensed', Impact, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-body);
+      background: #F5F6FA;
+      color: var(--dark);
+      padding: 48px 32px;
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 24px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #D8DCF0;
+      margin: 48px 0;
+    }
+
+    .page-header {
+      margin-bottom: 48px;
+    }
+
+    .page-header .label {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .page-header h1 {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--dark);
+    }
+
+    /* FOND DÉMO */
+    .demo-light { background: var(--light); border-radius: 12px; padding: 28px 24px; }
+    .demo-dark { background: var(--dark); border-radius: 12px; padding: 28px 24px; }
+    .demo-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .demo-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* ===================== BOUTONS ===================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    /* Tailles */
+    .btn-lg { font-size: 18px; padding: 14px 32px; letter-spacing: 1.5px; }
+    .btn-md { font-size: 15px; padding: 11px 24px; }
+    .btn-sm { font-size: 12px; padding: 8px 16px; letter-spacing: 0.5px; }
+
+    /* Variantes */
+    .btn-primary { background: var(--primary); color: white; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+
+    .btn-dark { background: var(--dark); color: white; border-color: var(--dark); }
+
+    .btn-outline { background: transparent; color: var(--primary); border-color: var(--primary); }
+    .btn-outline:hover { background: var(--primary); color: white; }
+
+    .btn-outline-white { background: transparent; color: white; border-color: white; }
+    .btn-outline-white:hover { background: white; color: var(--dark); }
+
+    .btn-ghost { background: rgba(255,255,255,0.1); color: white; border-color: transparent; }
+
+    /* ===================== BADGES ===================== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 20px;
+      padding: 4px 12px;
+      border: 1.5px solid transparent;
+    }
+
+    .badge-filled { background: var(--primary); color: white; }
+    .badge-filled-accent { background: var(--accent); color: white; }
+    .badge-filled-dark { background: var(--dark); color: white; }
+    .badge-outline { background: transparent; color: var(--primary); border-color: var(--primary); }
+    .badge-subtle { background: var(--light); color: var(--primary); }
+    .badge-white { background: white; color: var(--dark); }
+    .badge-white-outline { background: transparent; color: white; border-color: rgba(255,255,255,0.4); }
+
+    /* ===================== CARTES ===================== */
+    .card {
+      border-radius: 12px;
+      padding: 28px 24px;
+      background: white;
+      box-shadow: 0 2px 16px rgba(8,9,26,0.08);
+    }
+
+    .card-eyebrow {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .card-title-condensed {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: var(--dark);
+      letter-spacing: 0.3px;
+    }
+
+    .card-title-serif {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-style: italic;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .card-body {
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.6;
+      color: #555;
+      margin-top: 12px;
+    }
+
+    .card-footer {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-featured {
+      border-left: 4px solid var(--primary);
+    }
+
+    .card-dark {
+      background: var(--dark);
+    }
+
+    .card-gradient {
+      background: linear-gradient(135deg, #08091A 0%, #0F1A50 50%, #2040C0 100%);
+    }
+
+    /* ===================== SECTION LABELS ===================== */
+    .section-label-component {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .label-line {
+      flex: 0 0 32px;
+      height: 2px;
+      background: var(--primary);
+    }
+
+    .label-line-full {
+      flex: 1;
+      height: 1px;
+      background: #D8DCF0;
+    }
+
+    .label-text {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .label-text-dark {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      white-space: nowrap;
+    }
+
+    /* ===================== SÉPARATEURS ===================== */
+    .sep-subtle { border: none; border-top: 1px solid #E4E7F4; margin: 16px 0; }
+    .sep-primary { border: none; border-top: 2px solid var(--primary); margin: 16px 0; }
+    .sep-gradient {
+      border: none;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent), transparent);
+      margin: 16px 0;
+    }
+
+    /* ===================== AVATARS ===================== */
+    .avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-family: var(--font-display);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .avatar-xl { width: 64px; height: 64px; font-size: 22px; }
+    .avatar-lg { width: 48px; height: 48px; font-size: 17px; }
+    .avatar-md { width: 36px; height: 36px; font-size: 13px; }
+    .avatar-sm { width: 28px; height: 28px; font-size: 10px; }
+
+    .avatar-primary { background: var(--primary); color: white; }
+    .avatar-dark { background: var(--dark); color: white; }
+    .avatar-gradient { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; }
+    .avatar-light { background: var(--light); color: var(--primary); }
+
+    /* ===================== INPUT ===================== */
+    .input-field {
+      font-family: var(--font-body);
+      font-size: 14px;
+      border: 1.5px solid #D0D5EB;
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: var(--dark);
+      background: white;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input-field:focus { border-color: var(--primary); }
+    .input-field::placeholder { color: #AAB; }
+
+    .input-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--dark);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* ===================== STAT CARD ===================== */
+    .stat-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 12px rgba(8,9,26,0.06);
+    }
+
+    .stat-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+
+    .stat-subtitle {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-style: italic;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .stat-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #27AE60;
+      background: #E8F8EE;
+      border-radius: 20px;
+      padding: 2px 8px;
+      margin-top: 8px;
+    }
+
+    /* GRIDS */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .mt8 { margin-top: 8px; }
+    .mt16 { margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+  <div class="page-header">
+    <div class="label">UI Kit</div>
+    <h1>NORED AI<br>COMPOSANTS</h1>
+  </div>
+
+  <!-- ===================== 1. BOUTONS ===================== -->
+  <div class="section-label">01 — Boutons</div>
+
+  <div class="demo-light">
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:12px;">Sur fond clair</div>
+    <div class="demo-row">
+      <button class="btn btn-primary btn-lg">Audit gratuit</button>
+      <button class="btn btn-primary btn-md">Réserver</button>
+      <button class="btn btn-primary btn-sm">Voir</button>
+    </div>
+    <div class="demo-row mt16">
+      <button class="btn btn-outline btn-lg">En savoir plus</button>
+      <button class="btn btn-outline btn-md">Découvrir</button>
+      <button class="btn btn-outline btn-sm">Lire</button>
+    </div>
+    <div class="demo-row mt16">
+      <button class="btn btn-dark btn-md">Contact</button>
+    </div>
+  </div>
+
+  <div class="demo-dark mt16">
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:12px;">Sur fond sombre</div>
+    <div class="demo-row">
+      <button class="btn btn-primary btn-lg">Audit gratuit</button>
+      <button class="btn btn-outline-white btn-lg">En savoir plus</button>
+      <button class="btn btn-ghost btn-md">Découvrir</button>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== 2. BADGES ===================== -->
+  <div class="section-label">02 — Badges</div>
+
+  <div class="demo-light">
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:12px;">Sur fond clair</div>
+    <div class="demo-row">
+      <span class="badge badge-filled">Automatisation</span>
+      <span class="badge badge-filled-accent">IA</span>
+      <span class="badge badge-filled-dark">Sales</span>
+      <span class="badge badge-outline">Nouveau</span>
+      <span class="badge badge-subtle">Pilote</span>
+    </div>
+  </div>
+
+  <div class="demo-dark mt16">
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:12px;">Sur fond sombre</div>
+    <div class="demo-row">
+      <span class="badge badge-filled">Automatisation</span>
+      <span class="badge badge-filled-accent">IA</span>
+      <span class="badge badge-white">Nored AI</span>
+      <span class="badge badge-white-outline">Nouveau</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== 3. CARTES ===================== -->
+  <div class="section-label">03 — Cartes</div>
+
+  <div class="grid-3">
+
+    <!-- Carte standard -->
+    <div class="card">
+      <div class="card-eyebrow">Offre</div>
+      <div class="card-title-condensed">CALL-TO-CRM</div>
+      <div class="card-title-serif">Zéro saisie manuelle.</div>
+      <div class="card-body">Chaque appel transcrit, les données extraites et le CRM mis à jour automatiquement.</div>
+      <div class="card-footer">
+        <button class="btn btn-primary btn-sm">Découvrir</button>
+        <span class="badge badge-subtle">Retainer</span>
+      </div>
+    </div>
+
+    <!-- Carte featured -->
+    <div class="card card-featured">
+      <div class="card-eyebrow">Le plus demandé</div>
+      <div class="card-title-condensed">DEVIS AUTO</div>
+      <div class="card-title-serif">2h récupérées par jour.</div>
+      <div class="card-body">Génération automatique depuis formulaire ou CRM. PDF prêt en 30 secondes.</div>
+      <div class="card-footer">
+        <button class="btn btn-primary btn-sm">Audit gratuit</button>
+        <span class="badge badge-filled">★ Pilote</span>
+      </div>
+    </div>
+
+    <!-- Carte dark -->
+    <div class="card card-dark">
+      <div class="card-eyebrow" style="color: var(--accent);">Formation</div>
+      <div class="card-title-condensed" style="color: white;">EMAIL<br>DRAFTING</div>
+      <div class="card-title-serif" style="color: rgba(255,255,255,0.65);">Brouillons prêts à envoyer.</div>
+      <div class="card-body" style="color: rgba(255,255,255,0.5);">Après chaque appel, l'IA génère l'email de suivi. Vous validez, vous envoyez.</div>
+      <div class="card-footer">
+        <button class="btn btn-outline-white btn-sm">En savoir plus</button>
+        <span class="badge badge-white-outline">Inclus</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Carte gradient -->
+  <div class="card card-gradient mt16" style="border-radius: 16px; padding: 40px;">
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 24px;">
+      <div>
+        <div class="card-eyebrow" style="color: var(--accent);">Nored AI · Offre pilote</div>
+        <div class="card-title-condensed" style="color: white; font-size: 40px;">RÉSERVEZ VOTRE<br>AUDIT GRATUIT</div>
+        <div class="card-title-serif" style="color: rgba(255,255,255,0.7); font-size: 20px;">10 minutes. Zéro engagement.</div>
+      </div>
+      <div style="display:flex; align-items:center;">
+        <button class="btn btn-primary btn-lg">Réserver →</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== 4. STATS ===================== -->
+  <div class="section-label">04 — Statistiques</div>
+
+  <div class="grid-4">
+    <div class="stat-card">
+      <div class="stat-label">Temps gagné</div>
+      <div class="stat-value">2H</div>
+      <div class="stat-subtitle">par jour, par commercial.</div>
+      <div class="stat-badge">↑ ROI immédiat</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Déploiement</div>
+      <div class="stat-value">1<span style="font-size:22px;color:#888;"> sem.</span></div>
+      <div class="stat-subtitle">De 0 à automatisé.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Devis générés</div>
+      <div class="stat-value">30<span style="font-size:22px;color:#888;">s</span></div>
+      <div class="stat-subtitle">Au lieu de 20 minutes.</div>
+      <div class="stat-badge">↑ ×40 plus rapide</div>
+    </div>
+    <div class="stat-card" style="background: var(--primary);">
+      <div class="stat-label" style="color: rgba(255,255,255,0.6);">Taux adoption</div>
+      <div class="stat-value" style="color: white;">100<span style="font-size:22px;">%</span></div>
+      <div class="stat-subtitle" style="color: rgba(255,255,255,0.7);">Sans formation.</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== 5. SECTION LABELS ===================== -->
+  <div class="section-label">05 — Section labels</div>
+
+  <div style="background: white; border-radius: 12px; padding: 28px 24px; display: flex; flex-direction: column; gap: 20px;">
+
+    <div>
+      <div class="section-label-component">
+        <div class="label-line"></div>
+        <span class="label-text">Ligne + texte</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label-component">
+        <div class="label-line-full"></div>
+        <span class="label-text">Centré</span>
+        <div class="label-line-full"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label-component">
+        <div class="label-line"></div>
+        <span class="label-text">Nos offres</span>
+      </div>
+      <div style="font-family: var(--font-display); font-size: 36px; font-weight: 900; text-transform: uppercase; color: var(--dark); line-height: 1.05;">
+        CE QUE <span style="color: var(--primary);">L'IA</span> FAIT<br>À VOTRE PLACE
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Section label sur fond sombre -->
+  <div class="demo-dark mt16" style="display: flex; flex-direction: column; gap: 12px;">
+    <div class="section-label-component">
+      <div class="label-line" style="background: var(--accent);"></div>
+      <span class="label-text-dark">Sur fond sombre</span>
+    </div>
+    <div style="font-family: var(--font-display); font-size: 36px; font-weight: 900; text-transform: uppercase; color: white; line-height: 1.05;">
+      RÉSULTATS <span style="color: var(--accent);">CONCRETS</span>
+    </div>
+    <div style="font-family: var(--font-serif); font-size: 18px; font-style: italic; color: rgba(255,255,255,0.6);">
+      Mesurables dès la première semaine.
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== 6. SÉPARATEURS ===================== -->
+  <div class="section-label">06 — Séparateurs</div>
+
+  <div style="background: white; border-radius: 12px; padding: 28px 24px;">
+    <p style="font-size: 12px; color: #888; margin-bottom: 12px;">Subtil</p>
+    <hr class="sep-subtle">
+    <p style="font-size: 12px; color: #888; margin: 12px 0;">Primary</p>
+    <hr class="sep-primary">
+    <p style="font-size: 12px; color: #888; margin: 12px 0;">Gradient</p>
+    <hr class="sep-gradient">
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== 7. AVATARS ===================== -->
+  <div class="section-label">07 — Avatars</div>
+
+  <div style="display: flex; gap: 32px; flex-wrap: wrap;">
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+      <div class="avatar avatar-xl avatar-gradient">H</div>
+      <div class="avatar avatar-lg avatar-primary">HD</div>
+      <div class="avatar avatar-md avatar-dark">H</div>
+      <div class="avatar avatar-sm avatar-light">H</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; justify-content: center; gap: 8px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="avatar avatar-lg avatar-gradient">H</div>
+        <div>
+          <div style="font-family: var(--font-display); font-size: 18px; font-weight: 900; text-transform: uppercase; color: var(--dark);">HONORÉ D.</div>
+          <div style="font-family: var(--font-serif); font-size: 13px; font-style: italic; color: var(--accent);">Fondateur, Nored AI</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== 8. FORMULAIRE ===================== -->
+  <div class="section-label">08 — Champs de formulaire</div>
+
+  <div style="background: white; border-radius: 12px; padding: 32px 28px; max-width: 480px;">
+    <div style="font-family: var(--font-display); font-size: 24px; font-weight: 900; text-transform: uppercase; color: var(--dark); margin-bottom: 4px;">AUDIT GRATUIT</div>
+    <div style="font-family: var(--font-serif); font-size: 16px; font-style: italic; color: var(--accent); margin-bottom: 24px;">10 minutes, zéro engagement.</div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <div>
+        <label class="input-label">Prénom</label>
+        <input class="input-field" type="text" placeholder="Honoré">
+      </div>
+      <div>
+        <label class="input-label">Email professionnel</label>
+        <input class="input-field" type="email" placeholder="honore@noredai.fr">
+      </div>
+      <div>
+        <label class="input-label">Votre secteur</label>
+        <input class="input-field" type="text" placeholder="Courtier, consultant, agence...">
+      </div>
+      <button class="btn btn-primary btn-lg" style="width: 100%; margin-top: 8px;">Réserver mon audit →</button>
+    </div>
+  </div>
+
+</body>
+</html>

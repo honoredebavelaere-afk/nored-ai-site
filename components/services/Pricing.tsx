@@ -8,38 +8,38 @@ const ease: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const plans = [
   {
-    name: "Essentiel",
-    price: "2 000\u20AC",
-    description: "Les fondations : votre CRM se remplit tout seul.",
+    name: "Brouillons Email IA",
+    price: "Sur devis",
+    description: "Vos commerciaux repondent plus vite, avec le bon contexte.",
     features: [
-      "CRM auto-rempli apres chaque appel",
-      "Emails de follow-up automatiques",
-      "Integration a votre CRM existant",
+      "Brouillons de reponse generes par l'IA",
+      "Contexte CRM + historique integre",
+      "Le commercial relit et envoie en 2 min",
       "Formation equipe incluse",
     ],
     highlight: false,
   },
   {
-    name: "Pro",
-    price: "4 000\u20AC",
-    description: "Le pack complet pour les equipes qui veulent tout automatiser.",
+    name: "Call-to-CRM",
+    price: "Sur devis",
+    description: "L'appel se termine, le CRM est deja rempli.",
     features: [
-      "Tout le pack Essentiel",
-      "Reponses emails IA contextuelles",
-      "Analyse des conversations",
-      "Support prioritaire",
+      "Transcription et analyse de chaque appel",
+      "CRM auto-rempli avec fiche structuree",
+      "Email de follow-up personnalise",
+      "Pipeline a jour en temps reel",
     ],
     highlight: true,
   },
   {
-    name: "Full",
+    name: "Devis & Propositions",
     price: "Sur devis",
-    description: "Tous les modules, adaptes a vos process specifiques.",
+    description: "Un formulaire, un PDF pro, envoye en 2 minutes.",
     features: [
-      "Tous les modules disponibles",
-      "Devis express automatise",
-      "Integrations sur mesure",
-      "Accompagnement continu",
+      "Generation PDF depuis formulaire",
+      "Pre-remplissage depuis le CRM",
+      "Votre charte graphique respectee",
+      "Signature electronique integree",
     ],
     highlight: false,
   },
@@ -58,10 +58,10 @@ export default function Pricing() {
         >
           <p className="text-text-tertiary text-sm mb-4">Tarifs</p>
           <h2 className="text-3xl md:text-4xl heading-display">
-            Un prix fixe, pas d&apos;abonnement cache.
+            Choisissez ce dont votre equipe a besoin.
           </h2>
           <p className="mt-4 text-text-secondary max-w-lg mx-auto">
-            Mise en place unique. Vous etes proprietaire de vos automatisations.
+            Mise en place unique. Vous etes proprietaire de vos automatisations. Tarif adapte a la taille de votre equipe.
           </p>
         </motion.div>
 
@@ -122,7 +122,7 @@ export default function Pricing() {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.3, ease }}
         >
-          Maintenance optionnelle : 300-500&euro;/mois. Audit de 30 min gratuit et sans engagement.
+          Tarif adapte au nombre de commerciaux et a la complexite de vos outils. Audit de 30 min gratuit et sans engagement.
         </motion.p>
       </div>
     </section>

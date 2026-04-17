@@ -1,14 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Clock, MessageSquare, BarChart3, Zap, Shield, Rocket, Lock } from "lucide-react";
+import { Clock, Users, Zap, BarChart3, Shield, Rocket, Lock } from "lucide-react";
 
 const ease: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const results = [
   { icon: Clock, value: "10h", label: "recuperees par semaine", color: "text-emerald-600" },
-  { icon: MessageSquare, value: "100%", label: "des DMs traites", color: "text-blue-600" },
-  { icon: Zap, value: "<30s", label: "temps de reponse moyen", color: "text-amber-600" },
+  { icon: Users, value: "100%", label: "des prospects qualifies", color: "text-blue-600" },
+  { icon: Zap, value: "<30s", label: "temps de traitement", color: "text-amber-600" },
   { icon: BarChart3, value: "24/7", label: "disponibilite", color: "text-purple-600" },
 ];
 
@@ -31,7 +31,7 @@ export default function ProofBlock() {
         >
           <p className="text-text-tertiary text-sm mb-4">Resultats</p>
           <h2 className="text-3xl md:text-4xl heading-display max-w-lg">
-            Un entrepreneur qui gerait ses DMs a la main.
+            Qualification et suivi prospect automatises.
           </h2>
         </motion.div>
 
@@ -48,22 +48,22 @@ export default function ProofBlock() {
             <div className="bg-white p-8 md:p-10">
               <p className="text-xs font-mono uppercase tracking-wider text-text-tertiary mb-4">Avant</p>
               <h3 className="text-lg font-display font-semibold text-text-primary mb-3">
-                15-20 min par conversation
+                15-20 min par prospect
               </h3>
               <p className="text-[15px] text-text-secondary leading-relaxed">
-                Benoit, entrepreneur, gerait manuellement chaque DM Instagram.
+                Benoit, entrepreneur, qualifiait chaque prospect manuellement.
                 Les reponses prenaient du temps, des leads etaient perdus,
-                et aucune donnee n&apos;etait centralisee dans un CRM.
+                et aucune donnee n&apos;etait centralisee dans son CRM.
               </p>
             </div>
             <div className="bg-white p-8 md:p-10">
               <p className="text-xs font-mono uppercase tracking-wider text-text-tertiary mb-4">Apres</p>
               <h3 className="text-lg font-display font-semibold text-text-primary mb-3">
-                Bot IA + synchro CRM
+                Qualification IA + synchro CRM
               </h3>
               <p className="text-[15px] text-text-secondary leading-relaxed">
-                Un bot IA qui repond, qualifie et suit automatiquement chaque prospect.
-                Historique des conversations synchronise dans le CRM.
+                Un systeme IA qui qualifie, repond et relance automatiquement chaque prospect.
+                Historique synchronise dans le CRM.
                 Plus aucun lead ne passe entre les mailles.
               </p>
             </div>
@@ -90,8 +90,8 @@ export default function ProofBlock() {
           {/* Attribution */}
           <div className="border-t border-border-light px-8 md:px-10 py-5 bg-bg-surface/50">
             <p className="text-sm text-text-secondary">
-              <span className="font-semibold text-text-primary">Trackerzz</span>
-              {" "}&mdash; Automatisation des DMs Instagram pour un entrepreneur
+              <span className="font-semibold text-text-primary">Projet pilote</span>
+              {" "}&mdash; Automatisation de la qualification et du suivi prospect pour un entrepreneur
             </p>
           </div>
         </motion.div>

@@ -31,7 +31,7 @@ const jsonLdHowTo = {
     {
       "@type": "HowToStep",
       position: 1,
-      name: "Audit gratuit de 15 minutes",
+      name: "Audit gratuit de 30 minutes",
       text: "On identifie ensemble les tâches les plus chronophages de vos commerciaux et les gains potentiels. Sans engagement.",
     },
     {

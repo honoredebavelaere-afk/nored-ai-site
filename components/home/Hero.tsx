@@ -49,7 +49,7 @@ export default function Hero() {
               Vos commerciaux vendent.
             </motion.h1>
             <motion.p
-              className="text-[clamp(2.5rem,5vw,4.25rem)] heading-display text-text-tertiary"
+              className="text-[clamp(2.5rem,5vw,4.25rem)] heading-display"
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.16, ease }}
@@ -104,7 +104,7 @@ export default function Hero() {
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 size={13} className="text-emerald-500" />
-                15 min via Google Meet
+                30 min via Google Meet
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 size={13} className="text-emerald-500" />
@@ -144,14 +144,6 @@ export default function Hero() {
               </motion.div>
             ))}
 
-            {/* Subtle connecting line */}
-            <motion.div
-              className="absolute left-6 top-[60px] w-px bg-gradient-to-b from-border-light via-accent/20 to-transparent"
-              style={{ height: "320px" }}
-              initial={{ scaleY: 0 }}
-              animate={{ scaleY: 1 }}
-              transition={{ duration: 1.5, delay: 1, ease }}
-            />
           </div>
         </div>
       </div>

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contacter nored — Audit gratuit automatisation IA en 15 min",
+  title: "Contacter nored — Audit gratuit automatisation IA en 30 min",
   description:
-    "Réservez votre audit gratuit avec nored AI en 15 minutes via Google Meet. On identifie ensemble les tâches automatisables dans votre process commercial. Sans engagement.",
+    "Réservez votre audit gratuit avec nored AI en 30 minutes via Google Meet. On identifie ensemble les tâches automatisables dans votre process commercial. Sans engagement.",
   keywords: [
     "nored contact",
     "nored AI audit gratuit",

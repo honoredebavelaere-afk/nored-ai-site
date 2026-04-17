@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand Book — NORED AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2040C0;
+      --dark: #08091A;
+      --light: #EEF1F9;
+      --accent: #4B72E8;
+      --white: #FFFFFF;
+      --font-display: 'Barlow Condensed', Impact, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-body);
+      background: #F5F6FA;
+      color: var(--dark);
+      padding: 48px 32px;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--dark);
+      text-transform: uppercase;
+      letter-spacing: -1px;
+    }
+
+    .brand-tagline {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-style: italic;
+      color: var(--accent);
+      margin-top: 8px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #D8DCF0;
+      margin: 48px 0;
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 24px;
+    }
+
+    /* COULEURS */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .color-card {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    .color-swatch {
+      height: 96px;
+    }
+
+    .color-info {
+      background: white;
+      padding: 12px 14px;
+    }
+
+    .color-token {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      color: #888;
+      letter-spacing: 0.5px;
+    }
+
+    .color-name {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-top: 2px;
+    }
+
+    .color-hex {
+      font-family: monospace;
+      font-size: 12px;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    /* GRADIENTS */
+    .gradient-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .gradient-card {
+      border-radius: 12px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 120px;
+    }
+
+    .gradient-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .gradient-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: white;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* TYPOGRAPHIE */
+    .type-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 32px;
+    }
+
+    .type-block {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .type-block-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .type-specimen-display h1 {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      color: var(--dark);
+    }
+    .type-specimen-display h2 {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-top: 8px;
+    }
+    .type-specimen-display h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--dark);
+      margin-top: 8px;
+    }
+    .type-specimen-display .meta {
+      font-family: var(--font-body);
+      font-size: 10px;
+      color: #999;
+      margin-top: 6px;
+    }
+
+    .type-specimen-serif h1 {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+    .type-specimen-serif h2 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-style: italic;
+      color: var(--dark);
+      margin-top: 8px;
+    }
+    .type-specimen-serif h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-style: italic;
+      color: var(--accent);
+      margin-top: 8px;
+    }
+    .type-specimen-serif .meta {
+      font-family: var(--font-body);
+      font-size: 10px;
+      color: #999;
+      margin-top: 6px;
+    }
+
+    .type-specimen-body p.large {
+      font-family: var(--font-body);
+      font-size: 18px;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    .type-specimen-body p.regular {
+      font-family: var(--font-body);
+      font-size: 15px;
+      color: #444;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+    .type-specimen-body p.small {
+      font-family: var(--font-body);
+      font-size: 12px;
+      color: #888;
+      margin-top: 8px;
+      letter-spacing: 0.3px;
+    }
+    .type-specimen-body p.caption {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: 8px;
+    }
+
+    /* COMBINAISONS */
+    .combo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .combo-card {
+      border-radius: 12px;
+      padding: 28px 24px;
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .combo-eyebrow {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-bottom: 6px;
+    }
+
+    .combo-title-condensed {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: 0.3px;
+    }
+
+    .combo-title-serif {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-style: italic;
+      line-height: 1.2;
+    }
+
+    .combo-body {
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 8px;
+      opacity: 0.75;
+    }
+
+    .combo-tag {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-top: 12px;
+    }
+
+    /* HYBRID DEMO */
+    .hybrid-demo {
+      background: var(--dark);
+      background: linear-gradient(135deg, var(--dark) 0%, #0F1A50 50%, var(--primary) 100%);
+      border-radius: 16px;
+      padding: 48px;
+      text-align: center;
+    }
+
+    .hybrid-demo .eyebrow {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .hybrid-demo .main-title {
+      font-family: var(--font-display);
+      font-size: 72px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: white;
+      line-height: 0.95;
+      letter-spacing: -1px;
+    }
+
+    .hybrid-demo .serif-sub {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-style: italic;
+      color: var(--accent);
+      margin-top: 16px;
+    }
+
+    .hybrid-demo .body-text {
+      font-family: var(--font-body);
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 20px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div style="margin-bottom: 16px;">
+    <div class="page-title">Brand Book</div>
+    <div class="brand-name">NORED AI</div>
+    <div class="brand-tagline">Automatisation IA pour les équipes sales</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 1. COULEURS -->
+  <div class="section-label">01 — Palette de couleurs</div>
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background: #2040C0;"></div>
+      <div class="color-info">
+        <div class="color-token">--primary</div>
+        <div class="color-name">Royal Blue</div>
+        <div class="color-hex">#2040C0</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background: #08091A;"></div>
+      <div class="color-info">
+        <div class="color-token">--dark</div>
+        <div class="color-name">Space Black</div>
+        <div class="color-hex">#08091A</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background: #EEF1F9;"></div>
+      <div class="color-info">
+        <div class="color-token">--light</div>
+        <div class="color-name">Ice Blue</div>
+        <div class="color-hex">#EEF1F9</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background: #4B72E8;"></div>
+      <div class="color-info">
+        <div class="color-token">--accent</div>
+        <div class="color-name">Electric Blue</div>
+        <div class="color-hex">#4B72E8</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background: #FFFFFF; border: 1px solid #E0E4F0;"></div>
+      <div class="color-info">
+        <div class="color-token">--white</div>
+        <div class="color-name">Pure White</div>
+        <div class="color-hex">#FFFFFF</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRADIENTS -->
+  <div class="gradient-row">
+    <div class="gradient-card" style="background: linear-gradient(135deg, #08091A 0%, #0F1A50 50%, #2040C0 100%);">
+      <div class="gradient-label">Gradient signature</div>
+      <div class="gradient-name">Dark → Primary</div>
+    </div>
+    <div class="gradient-card" style="background: linear-gradient(135deg, #0F1A50 0%, #2040C0 50%, #4B72E8 100%);">
+      <div class="gradient-label">Gradient lumineux</div>
+      <div class="gradient-name">Primary → Accent</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 2. TYPOGRAPHIES -->
+  <div class="section-label">02 — Système typographique hybride</div>
+  <div class="type-section">
+    <div class="type-block">
+      <div class="type-block-label">Display — Barlow Condensed</div>
+      <div class="type-specimen-display">
+        <h1>IMPACT<br>TITLE</h1>
+        <div class="meta">h1 — 48px / ExtraBold 900 / Uppercase</div>
+        <h2>SOUS-TITRE</h2>
+        <div class="meta">h2 — 36px / Bold 800</div>
+        <h3>SECTION TITLE</h3>
+        <div class="meta">h3 — 24px / Bold 700</div>
+      </div>
+    </div>
+    <div class="type-block">
+      <div class="type-block-label">Accent — Playfair Display Italic</div>
+      <div class="type-specimen-serif">
+        <h1>Automatiser,<br>c'est gagner.</h1>
+        <div class="meta">accent h1 — 36px / SemiBold Italic</div>
+        <h2>Ce que votre équipe<br>fait à la main...</h2>
+        <div class="meta">accent h2 — 26px / Regular Italic</div>
+        <h3>...on l'automatise.</h3>
+        <div class="meta">accent h3 — 20px / Italic accent color</div>
+      </div>
+    </div>
+    <div class="type-block">
+      <div class="type-block-label">Corps — Inter</div>
+      <div class="type-specimen-body">
+        <p class="large">Texte large 18px — intro paragraphes</p>
+        <p class="regular">Texte courant 15px — descriptions, bullet points, emails</p>
+        <p class="small">Texte small 12px — légendres, notes, métadonnées</p>
+        <p class="caption">Caption · 10px · uppercase · labels</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 3. DÉMO HYBRIDE -->
+  <div class="section-label">03 — Démo hybride condensed × serif</div>
+  <div class="hybrid-demo">
+    <div class="eyebrow">Nored AI · Automatisation Sales</div>
+    <div class="main-title">GAGNEZ 2H<br>PAR JOUR</div>
+    <div class="serif-sub">Avec l'IA sur vos tâches répétitives.</div>
+    <div class="body-text">Ce que votre équipe fait à la main pendant 2h/jour, on l'automatise en une semaine. Sans développeur.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 4. COMBINAISONS -->
+  <div class="section-label">04 — Combinaisons couleur / fond</div>
+  <div class="combo-grid">
+
+    <!-- Défaut -->
+    <div class="combo-card" style="background: var(--light);">
+      <div class="combo-eyebrow" style="color: var(--primary);">Défaut · Light</div>
+      <div class="combo-title-condensed" style="color: var(--dark);">TÂCHES SALES</div>
+      <div class="combo-body" style="color: var(--dark);">Texte courant sur fond clair, usage standard.</div>
+      <div class="combo-tag" style="background: var(--primary); color: white;">Label</div>
+    </div>
+
+    <!-- Hero sombre -->
+    <div class="combo-card" style="background: var(--dark);">
+      <div class="combo-eyebrow" style="color: var(--accent);">Hero · Dark</div>
+      <div class="combo-title-condensed" style="color: var(--white);">AUTOMATISER</div>
+      <div class="combo-body" style="color: rgba(255,255,255,0.65);">Sections hero, footer, slides titre.</div>
+      <div class="combo-tag" style="background: var(--accent); color: white;">Tag</div>
+    </div>
+
+    <!-- CTA primary -->
+    <div class="combo-card" style="background: var(--primary);">
+      <div class="combo-eyebrow" style="color: rgba(255,255,255,0.7);">CTA · Primary</div>
+      <div class="combo-title-condensed" style="color: var(--white);">AUDIT GRATUIT</div>
+      <div class="combo-body" style="color: rgba(255,255,255,0.8);">Boutons principaux, trust bars, bandeaux.</div>
+      <div class="combo-tag" style="background: white; color: var(--primary);">Action</div>
+    </div>
+
+    <!-- Hybrid titre -->
+    <div class="combo-card" style="background: white; border: 1px solid #E0E4F0;">
+      <div class="combo-eyebrow" style="color: var(--primary);">Hybride · White</div>
+      <div class="combo-title-condensed" style="color: var(--dark);">2H PAR JOUR</div>
+      <div class="combo-title-serif" style="color: var(--accent);">Récupérées, chaque jour.</div>
+      <div class="combo-tag" style="background: var(--light); color: var(--primary);">Exemple</div>
+    </div>
+
+    <!-- Gradient -->
+    <div class="combo-card" style="background: linear-gradient(135deg, #08091A 0%, #2040C0 100%);">
+      <div class="combo-eyebrow" style="color: var(--accent);">Gradient · Signature</div>
+      <div class="combo-title-condensed" style="color: white;">NORED AI</div>
+      <div class="combo-title-serif" style="color: rgba(255,255,255,0.75); font-size:16px;">L'agence qui automatise.</div>
+      <div class="combo-tag" style="background: rgba(255,255,255,0.15); color: white;">Premium</div>
+    </div>
+
+    <!-- Accent -->
+    <div class="combo-card" style="background: var(--accent);">
+      <div class="combo-eyebrow" style="color: rgba(255,255,255,0.7);">Accent · Electric</div>
+      <div class="combo-title-condensed" style="color: white;">PILOT</div>
+      <div class="combo-body" style="color: rgba(255,255,255,0.85);">Highlights, badges, encarts de mise en avant.</div>
+      <div class="combo-tag" style="background: white; color: var(--accent);">Highlight</div>
+    </div>
+
+  </div>
+
+</body>
+</html>

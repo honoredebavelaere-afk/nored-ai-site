@@ -4,18 +4,20 @@ export default function NotFound() {
   return (
     <section className="min-h-[70vh] flex items-center justify-center px-6">
       <div className="text-center">
-        <p className="text-7xl font-display font-extrabold text-border mb-6">404</p>
-        <h1 className="text-2xl font-display font-semibold text-text-primary mb-3">
+        <p className="heading-display text-brand-accent/20 text-[120px] lg:text-[180px] leading-none mb-4 select-none">
+          404
+        </p>
+        <h1 className="heading-display text-white text-2xl lg:text-3xl mb-3">
           Page introuvable
         </h1>
-        <p className="text-text-secondary text-sm mb-8">
-          Cette page n&apos;existe pas ou a ete deplacee.
+        <p className="text-brand-muted text-sm mb-8">
+          Cette page n&apos;existe pas ou a été déplacée.
         </p>
         <Link
           href="/"
-          className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-text-primary text-white font-display font-semibold text-sm hover:bg-black/85 transition-all duration-200"
+          className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-brand-primary text-white text-xs font-semibold uppercase tracking-wider hover:bg-brand-accent transition-colors duration-300"
         >
-          Retour a l&apos;accueil
+          Retour à l&apos;accueil
         </Link>
       </div>
     </section>

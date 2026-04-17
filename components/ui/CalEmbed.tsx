@@ -9,7 +9,7 @@ export default function CalEmbed() {
       const cal = await getCalApi();
       cal("ui", {
         theme: "light",
-        styles: { branding: { brandColor: "#0071E3" } },
+        styles: { branding: { brandColor: "#2040C0" } },
         hideEventTypeDetails: true,
         layout: "column_view",
       });

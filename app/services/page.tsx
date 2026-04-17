@@ -10,7 +10,7 @@ const jsonLdServices = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "Solutions nored AI — Automatisation commerciale",
-  description: "Les 4 automatisations IA de nored pour équipes commerciales PME B2B",
+  description: "Les 3 automatisations IA de nored pour équipes commerciales PME B2B",
   provider: { "@id": "https://www.noredai.digital/#organization" },
   itemListElement: [
     {
@@ -18,10 +18,10 @@ const jsonLdServices = {
       position: 1,
       item: {
         "@type": "Service",
-        name: "CRM Auto-rempli",
-        description: "Transcription et analyse de chaque appel commercial. Données injectées automatiquement dans votre CRM : challenges, budget, décideur, score de qualification.",
+        name: "Brouillons Email IA",
+        description: "Brouillons de réponse contextualisés générés par l'IA pour chaque email entrant. Basé sur l'historique CRM et la base de connaissances.",
         provider: { "@id": "https://www.noredai.digital/#organization" },
-        url: "https://www.noredai.digital/services#crm",
+        url: "https://www.noredai.digital/services#brouillons",
       },
     },
     {
@@ -29,10 +29,10 @@ const jsonLdServices = {
       position: 2,
       item: {
         "@type": "Service",
-        name: "Emails de suivi intelligents",
-        description: "Email de follow-up personnalisé généré automatiquement après chaque appel, reprenant les points discutés et les prochaines étapes.",
+        name: "Call-to-CRM",
+        description: "Transcription et analyse de chaque appel commercial. CRM auto-rempli avec fiche structurée, email de follow-up personnalisé envoyé automatiquement.",
         provider: { "@id": "https://www.noredai.digital/#organization" },
-        url: "https://www.noredai.digital/services#emails",
+        url: "https://www.noredai.digital/services#call-to-crm",
       },
     },
     {
@@ -40,19 +40,8 @@ const jsonLdServices = {
       position: 3,
       item: {
         "@type": "Service",
-        name: "Réponses emails IA",
-        description: "Brouillon de réponse contextualisé généré automatiquement pour chaque email entrant, basé sur l'historique CRM.",
-        provider: { "@id": "https://www.noredai.digital/#organization" },
-        url: "https://www.noredai.digital/services#reponses",
-      },
-    },
-    {
-      "@type": "ListItem",
-      position: 4,
-      item: {
-        "@type": "Service",
-        name: "Devis Express",
-        description: "PDF professionnel généré en 2 minutes depuis un formulaire simple. Informations pré-remplies depuis le CRM.",
+        name: "Devis & Propositions Auto",
+        description: "PDF professionnel généré en 2 minutes depuis un formulaire. Pré-rempli depuis le CRM, signature électronique intégrée.",
         provider: { "@id": "https://www.noredai.digital/#organization" },
         url: "https://www.noredai.digital/services#devis",
       },
@@ -63,7 +52,7 @@ const jsonLdServices = {
 export const metadata: Metadata = {
   title: "Solutions d'automatisation IA pour commerciaux — nored",
   description:
-    "nored automatise le travail administratif de vos commerciaux : CRM rempli après chaque appel, emails de suivi rédigés par l'IA, réponses contextuelles, devis express en 2 min.",
+    "nored AI automatise le travail administratif de vos commerciaux : brouillons email IA, CRM rempli automatiquement après chaque appel, devis et propositions en 2 minutes.",
   keywords: [
     "nored",
     "nored AI services",
@@ -93,7 +82,7 @@ export default function ServicesPage() {
         <div className="mb-16">
           <p className="text-text-tertiary text-sm mb-4">Solutions nored AI</p>
           <h1 className="text-4xl md:text-5xl heading-display max-w-lg">
-            Quatre automatisations pour vos equipes.
+            Trois automatisations pour vos equipes commerciales.
           </h1>
           <p className="mt-4 text-text-secondary text-lg max-w-xl">
             Integration a vos outils existants. Pas de changement d&apos;habitude.

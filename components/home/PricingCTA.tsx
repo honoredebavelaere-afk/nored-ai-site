@@ -33,7 +33,7 @@ export default function PricingCTA() {
                 Reservez votre appel decouverte.
               </h2>
               <p className="mt-4 text-white/60 text-lg">
-                15 minutes pour identifier vos gains de productivite.
+                30 minutes pour identifier vos gains de productivite.
               </p>
             </motion.div>
 
@@ -71,7 +71,7 @@ export default function PricingCTA() {
               </div>
               <div className="flex items-center gap-2 text-[12px] text-white/30">
                 <Video size={13} />
-                <span>Audit 15 min via Google Meet</span>
+                <span>Audit 30 min via Google Meet</span>
               </div>
             </motion.div>
           </div>

@@ -1,56 +1,44 @@
 "use client";
 
-import { Database, Mail, MessageSquare, FileText } from "lucide-react";
+import { Database, Mail, FileText } from "lucide-react";
 import ServiceCard from "./ServiceCard";
 
 const services = [
   {
-    id: "crm",
-    icon: Database,
-    title: "CRM Auto-rempli",
-    description:
-      "Chaque appel est transcrit et analysé par notre IA. Les informations clés sont extraites et injectées dans votre CRM : challenges identifiés, budget, décideur, score de qualification, prochaines actions à mener.",
-    before:
-      "25 minutes de saisie manuelle après chaque appel. Informations incomplètes, oublis fréquents, données inconsistantes entre commerciaux.",
-    after:
-      "2 minutes. Le CRM se remplit automatiquement avec des données structurées et complètes. Qualité de données homogène.",
-    timeSaved: "23 min gagnées par appel",
-  },
-  {
-    id: "emails",
+    id: "brouillons",
     icon: Mail,
-    title: "Emails de suivi intelligents",
+    title: "Brouillons Email IA",
     description:
-      "Après chaque appel, un email de follow-up personnalisé est généré automatiquement. Il reprend les points spécifiques discutés, les engagements pris et les prochaines étapes.",
+      "Chaque email entrant génère un brouillon de réponse contextualisé. L'IA s'appuie sur l'historique CRM et la base de connaissances pour rédiger une réponse pertinente. Le commercial relit et envoie.",
     before:
-      "15 minutes pour rédiger chaque email. Ton inconsistant, oublis de points importants, follow-ups tardifs.",
+      "10 minutes de rédaction par réponse. Le commercial recherche le contexte, relit l'historique, formule sa réponse.",
     after:
-      "Email prêt en quelques secondes. Reprend fidèlement les points de l'appel. Le commercial relit et envoie.",
-    timeSaved: "15 min gagnées par email",
-  },
-  {
-    id: "reponses",
-    icon: MessageSquare,
-    title: "Réponses emails IA",
-    description:
-      "Chaque email entrant génère automatiquement un brouillon de réponse contextualisé. L'IA s'appuie sur l'historique CRM et la relation client pour proposer une réponse pertinente.",
-    before:
-      "10 minutes de rédaction par réponse. Le commercial doit rechercher le contexte, relire l'historique.",
-    after:
-      "Brouillon prêt instantanément. Le commercial ajuste et envoie en 2 minutes.",
+      "Brouillon prêt instantanément. Contextualisé depuis le CRM. Le commercial ajuste et envoie en 2 minutes.",
     timeSaved: "8 min gagnées par email",
   },
   {
     id: "devis",
     icon: FileText,
-    title: "Devis Express",
+    title: "Devis & Propositions Auto",
     description:
-      "3 lignes dans un formulaire et un PDF professionnel est généré en 2 minutes. Les informations client sont pré-remplies depuis le CRM. Votre charte graphique, vos conditions.",
+      "3 lignes dans un formulaire et un PDF professionnel sort en 2 minutes. Informations client pré-remplies depuis le CRM, votre charte graphique, vos conditions. Signature électronique incluse.",
     before:
-      "20 minutes dans Excel ou Word. Copier-coller les infos client, mise en forme, export PDF, envoi.",
+      "30 minutes dans Excel ou Word. Copier-coller les infos client, mise en forme, export PDF, envoi manuel.",
     after:
-      "Formulaire rapide → PDF professionnel en 2 minutes. Informations pré-remplies, format impeccable.",
-    timeSaved: "18 min gagnées par devis",
+      "Formulaire rapide → PDF professionnel en 2 minutes. Pré-rempli, envoyé automatiquement avec signature électronique.",
+    timeSaved: "25 min gagnées par devis",
+  },
+  {
+    id: "call-to-crm",
+    icon: Database,
+    title: "Call-to-CRM",
+    description:
+      "Chaque appel est transcrit et analysé par l'IA. Le CRM se remplit automatiquement avec une fiche structurée : enjeux business, budget, décideur, score de qualification, prochaines actions. L'email de follow-up part dans la foulée.",
+    before:
+      "25 minutes de saisie manuelle après chaque appel. Informations incomplètes, follow-ups en retard, pipeline flou.",
+    after:
+      "Fiche CRM complète en 2 minutes. Email de suivi personnalisé envoyé automatiquement. Pipeline à jour en temps réel.",
+    timeSaved: "30 min gagnées par appel",
   },
 ];
 
