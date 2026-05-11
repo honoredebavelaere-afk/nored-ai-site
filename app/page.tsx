@@ -63,7 +63,7 @@ function Hero() {
               Édition 2026 · N° 01
             </span>
             <span className="h-px flex-1 max-w-[160px] bg-brand-accent/25" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-muted hidden sm:inline">
+            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-muted">
               NORED AI · Automatisation sur mesure
             </span>
           </motion.div>
@@ -85,12 +85,23 @@ function Hero() {
           </motion.h1>
 
           {/* Sub pull quote */}
-          <motion.div variants={fadeUp} className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10 lg:mb-12">
+          <motion.div variants={fadeUp} className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-6 lg:mb-8">
             <div className="lg:col-start-2 lg:col-span-7 border-l-2 border-brand-accent pl-6 py-2">
               <p className="text-brand-body text-lg lg:text-xl leading-relaxed">
                 Saisie, relances, devis, suivi client, collecte de pièces.
                 On construit les assistants IA et les systèmes qui font tourner ces tâches
                 à votre place. Sur vos outils. Déployé en 5 à 10 jours.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Paragraphe entité (SEO brand) */}
+          <motion.div variants={fadeUp} className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10 lg:mb-12">
+            <div className="lg:col-start-2 lg:col-span-7">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-brand-muted leading-relaxed">
+                NORED AI est l&apos;agence française d&apos;automatisation par IA fondée par
+                Honoré Debavelaere. Elle aide les dirigeants de PME à récupérer 2 heures
+                par jour en automatisant les tâches répétitives, sans changer leurs outils.
               </p>
             </div>
           </motion.div>

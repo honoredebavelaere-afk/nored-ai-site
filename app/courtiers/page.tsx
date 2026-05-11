@@ -137,6 +137,15 @@ const jsonLdFaq = {
   ],
 };
 
+const jsonLdBreadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://www.noredai.digital" },
+    { "@type": "ListItem", position: 2, name: "Courtiers", item: "https://www.noredai.digital/courtiers" },
+  ],
+};
+
 export default function CourtiersPage() {
   return (
     <>
@@ -147,6 +156,10 @@ export default function CourtiersPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
       />
       <CourtiersContent />
     </>

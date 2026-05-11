@@ -55,12 +55,25 @@ const jsonLdHowTo = {
   ],
 };
 
+const jsonLdBreadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://www.noredai.digital" },
+    { "@type": "ListItem", position: 2, name: "Méthode", item: "https://www.noredai.digital/process" },
+  ],
+};
+
 export default function ProcessLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdHowTo) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
       />
       {children}
     </>

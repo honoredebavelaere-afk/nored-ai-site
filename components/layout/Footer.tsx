@@ -78,7 +78,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-brand-accent/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-brand-muted">&copy; {new Date().getFullYear()} nored AI</p>
+          <p className="text-xs text-brand-muted">&copy; {new Date().getFullYear()} NORED AI · Agence d&apos;automatisation IA · France</p>
           <div className="flex items-center gap-6">
             <a href="/mentions-legales" className="text-xs text-brand-muted hover:text-white transition-colors">
               Mentions légales

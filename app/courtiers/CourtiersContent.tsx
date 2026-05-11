@@ -68,8 +68,8 @@ function Hero() {
               Édition 2026 · N° 02
             </span>
             <span className="h-px flex-1 max-w-[160px] bg-brand-accent/25" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-muted hidden sm:inline">
-              Vertical · Courtage en assurance
+            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-muted">
+              NORED AI · Courtage en assurance
             </span>
           </motion.div>
 

@@ -113,25 +113,80 @@ const jsonLdOrganization = {
   "@type": "Organization",
   "@id": "https://www.noredai.digital/#organization",
   name: "nored AI",
-  alternateName: ["nored", "noredai", "nored IA"],
+  alternateName: ["NORED", "NORED AI", "Nored", "Noredai", "nored", "noredai", "nored IA", "Nored AI"],
+  legalName: "nored AI",
   url: "https://www.noredai.digital",
-  logo: "https://www.noredai.digital/nored-ai-logo.png",
+  logo: {
+    "@type": "ImageObject",
+    "@id": "https://www.noredai.digital/#logo",
+    url: "https://www.noredai.digital/nored-ai-logo.png",
+    width: 1080,
+    height: 1080,
+    caption: "nored AI",
+  },
+  image: { "@id": "https://www.noredai.digital/#logo" },
   description:
-    "Automatisation IA sur mesure pour les entreprises. Libérez 2h par jour en automatisant vos tâches répétitives.",
-  founder: {
-    "@type": "Person",
-    "@id": "https://www.noredai.digital/#honore",
-    name: "Honoré Debavelaere",
-    url: "https://www.noredai.digital",
-    sameAs: ["https://fr.linkedin.com/in/honor%C3%A9-debavelaere-bb14ba230"],
+    "nored AI est une agence française d'automatisation par intelligence artificielle pour PME, fondée en 2025 par Honoré Debavelaere. L'agence libère 2 heures par jour aux dirigeants en automatisant les tâches répétitives sans changer leurs outils.",
+  slogan: "Libérez 2h par jour grâce à l'IA",
+  foundingDate: "2025",
+  founder: { "@id": "https://www.noredai.digital/#founder" },
+  employee: { "@id": "https://www.noredai.digital/#founder" },
+  numberOfEmployees: { "@type": "QuantitativeValue", "value": 1 },
+  knowsAbout: [
+    "Automatisation par intelligence artificielle",
+    "Productivité des PME",
+    "Automatisation des tâches commerciales",
+    "Génération automatique de devis",
+    "Relances clients automatisées",
+    "Saisie CRM automatisée",
+    "Onboarding client",
+    "Courtage en assurance",
+    "Cabinets comptables",
+    "Services B2B",
+  ],
+  areaServed: { "@type": "Country", "name": "France" },
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "FR",
   },
   contactPoint: {
     "@type": "ContactPoint",
-    email: "honore.debavelaere@noredai.digital",
+    email: "honore@noredai.digital",
     contactType: "customer support",
-    availableLanguage: "French",
+    availableLanguage: ["French", "English"],
+    areaServed: "FR",
   },
-  areaServed: "FR",
+  sameAs: [
+    "https://fr.linkedin.com/in/honor%C3%A9-debavelaere-bb14ba230",
+  ],
+  brand: {
+    "@type": "Brand",
+    name: "nored AI",
+    logo: "https://www.noredai.digital/nored-ai-logo.png",
+  },
+  mainEntityOfPage: "https://www.noredai.digital/a-propos",
+};
+
+const jsonLdPerson = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://www.noredai.digital/#founder",
+  name: "Honoré Debavelaere",
+  givenName: "Honoré",
+  familyName: "Debavelaere",
+  url: "https://www.noredai.digital/a-propos",
+  image: "https://www.noredai.digital/nored-ai-logo.png",
+  jobTitle: "Fondateur",
+  worksFor: { "@id": "https://www.noredai.digital/#organization" },
+  founderOf: { "@id": "https://www.noredai.digital/#organization" },
+  nationality: "French",
+  knowsAbout: [
+    "Automatisation par intelligence artificielle",
+    "Productivité des PME",
+    "Entrepreneuriat",
+    "Vente B2B",
+  ],
+  knowsLanguage: ["French", "English"],
   sameAs: [
     "https://fr.linkedin.com/in/honor%C3%A9-debavelaere-bb14ba230",
   ],
@@ -142,10 +197,12 @@ const jsonLdWebSite = {
   "@type": "WebSite",
   "@id": "https://www.noredai.digital/#website",
   name: "nored AI",
-  alternateName: "nored",
+  alternateName: ["NORED", "NORED AI", "Noredai", "nored"],
   url: "https://www.noredai.digital",
   publisher: { "@id": "https://www.noredai.digital/#organization" },
   inLanguage: "fr-FR",
+  copyrightHolder: { "@id": "https://www.noredai.digital/#organization" },
+  copyrightYear: 2026,
 };
 
 
@@ -161,6 +218,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOrganization) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdPerson) }}
         />
         <script
           type="application/ld+json"

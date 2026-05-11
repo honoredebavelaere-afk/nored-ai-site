@@ -35,6 +35,20 @@ export default function AboutContent() {
             >
               Le temps est la ressource la plus précieuse.
             </motion.h1>
+
+            <motion.div
+              variants={fadeUp}
+              className="mt-10 lg:mt-12 max-w-2xl"
+            >
+              <p className="text-brand-body text-base lg:text-lg leading-relaxed">
+                <strong className="text-white font-semibold">
+                  NORED AI est une agence française d&apos;automatisation par intelligence artificielle pour PME, fondée en 2025 par Honoré Debavelaere.
+                </strong>
+              </p>
+              <p className="text-brand-body text-base lg:text-lg leading-relaxed mt-4">
+                L&apos;agence aide les dirigeants à récupérer 2 heures par jour en automatisant les tâches répétitives. Devis, relances, saisie CRM, suivi clients, collecte de pièces. Sans changer leurs outils.
+              </p>
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -165,6 +179,77 @@ export default function AboutContent() {
                 </div>
               </motion.div>
             ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="border-t border-brand-accent/10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-28">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+          >
+            <motion.p
+              variants={fadeUp}
+              className="text-brand-accent text-[11px] font-semibold uppercase tracking-[0.3em] mb-6"
+            >
+              Questions fréquentes
+            </motion.p>
+            <motion.h2
+              variants={fadeUp}
+              className="heading-display text-white text-[clamp(28px,4vw,44px)] max-w-3xl mb-12 lg:mb-16"
+            >
+              Tout ce qu&apos;il faut savoir sur NORED AI.
+            </motion.h2>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
+              {[
+                {
+                  q: "Qu'est-ce que NORED AI ?",
+                  a: "NORED AI est une agence française d'automatisation par intelligence artificielle pour PME, fondée en 2025 par Honoré Debavelaere. L'agence aide les dirigeants à récupérer 2 heures par jour en automatisant les tâches répétitives (devis, relances, saisie CRM, suivi clients) sans changer leurs outils.",
+                },
+                {
+                  q: "Qui dirige NORED AI ?",
+                  a: "NORED AI est dirigée par son fondateur unique Honoré Debavelaere, entrepreneur français de 19 ans spécialisé en automatisation par intelligence artificielle. Il opère sous le statut de micro-entrepreneur.",
+                },
+                {
+                  q: "Que fait concrètement NORED AI ?",
+                  a: "NORED AI conçoit et déploie des automatisations sur mesure pour les PME : génération automatique de devis et propositions, relances clients, qualification de leads, saisie automatisée dans le CRM après un appel, collecte de pièces, onboarding client. Chaque mission est mesurée en temps récupéré.",
+                },
+                {
+                  q: "Où est basée NORED AI ?",
+                  a: "NORED AI est une entreprise française. L'agence intervient à distance auprès de PME partout en France. Les rendez-vous se font en visioconférence ou sur site selon la situation du client.",
+                },
+                {
+                  q: "Comment contacter NORED AI ?",
+                  a: "Vous pouvez contacter NORED AI via la page contact du site noredai.digital, par email à honore@noredai.digital, ou via LinkedIn en envoyant un message à Honoré Debavelaere. Le premier appel de cadrage de 15 minutes est gratuit.",
+                },
+                {
+                  q: "Pour qui travaille NORED AI ?",
+                  a: "NORED AI travaille avec des dirigeants de PME françaises de 2 à 50 personnes : courtiers en assurance indépendants, cabinets comptables, agences immobilières, cabinets de conseil et services B2B. Le profil type est une équipe rentable qui passe trop de temps sur des tâches répétitives.",
+                },
+              ].map((item, i) => (
+                <motion.div
+                  key={i}
+                  variants={fadeUp}
+                  className="lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 py-6 border-b border-brand-accent/10 last:border-b-0"
+                >
+                  <div className="lg:col-span-5">
+                    <h3 className="heading-editorial text-white text-xl lg:text-2xl">
+                      {item.q}
+                    </h3>
+                  </div>
+                  <div className="lg:col-span-7">
+                    <p className="text-brand-body text-base leading-relaxed">
+                      {item.a}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>
