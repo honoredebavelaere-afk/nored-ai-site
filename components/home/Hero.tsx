@@ -66,7 +66,7 @@ export default function Hero() {
             >
               CRM rempli automatiquement, emails de suivi rediges,
               devis en 2 minutes. Vos equipes recuperent{" "}
-              <span className="font-semibold text-text-primary">2 heures par jour</span>.
+              <span className="font-semibold text-text-primary">3 heures par jour</span>.
             </motion.p>
 
             {/* CTAs */}
