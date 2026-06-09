@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     "J'automatise les tâches répétitives des courtiers en assurance et en prêt : collecte de pièces, relances, suivi dossiers, emails. Déployé en 5 à 10 jours sur vos outils existants.",
   keywords: [
     "Honoré Debavelaere",
+    "NORED AI",
     "automatisation courtier assurance",
     "automatisation courtier prêt",
     "automatisation courtier crédit",
@@ -110,6 +111,7 @@ const jsonLdBusiness = {
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}/#business`,
   name: "Honoré Debavelaere",
+  alternateName: "NORED AI",
   url: SITE_URL,
   image: `${SITE_URL}/honore.jpg`,
   description:
@@ -134,6 +136,7 @@ const jsonLdWebSite = {
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
   name: "Honoré Debavelaere",
+  alternateName: "NORED AI",
   url: SITE_URL,
   publisher: { "@id": `${SITE_URL}/#person` },
   inLanguage: "fr-FR",

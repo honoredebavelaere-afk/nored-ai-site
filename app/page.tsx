@@ -133,7 +133,7 @@ function Hero() {
             {TRUST.map((item) => (
               <span
                 key={item}
-                className="flex items-center gap-2 text-sm text-gray-400"
+                className="flex items-center gap-2 text-sm text-gray-500"
               >
                 <Check className="w-4 h-4 text-green-500 flex-shrink-0" />
                 {item}
@@ -232,11 +232,10 @@ function Diagnostic() {
             variants={fadeUp}
             className="mt-10 text-lg text-white font-semibold"
           >
-            Plus de{" "}
             <span className="font-editorial italic text-gradient-brand text-xl">
               90
             </span>{" "}
-            minutes par jour. Plus de 8 heures par semaine.
+            minutes par jour. Plus de 7 heures par semaine.
           </motion.p>
           <motion.p variants={fadeUp} className="mt-2 text-gray-500">
             Sur des tâches qui ne nécessitent pas votre expertise.
@@ -651,7 +650,7 @@ function CaseStudies() {
                           {stat.unit}
                         </span>
                       )}
-                      <p className="text-sm text-gray-400 mt-1">
+                      <p className="text-sm text-gray-500 mt-1">
                         {stat.caption}
                       </p>
                     </div>

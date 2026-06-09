@@ -12,7 +12,7 @@ export default function Footer() {
               Honoré Debavelaere
             </span>
             <p className="mt-3 text-sm text-gray-500 max-w-xs leading-relaxed">
-              Honoré Debavelaere · Expert automatisation IA pour courtiers en assurance.
+              Automatisation IA pour courtiers en assurance et en prêt.
             </p>
           </div>
 

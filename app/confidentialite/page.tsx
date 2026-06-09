@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Politique de confidentialité — Honoré Debavelaere",
+  title: "Politique de confidentialité",
   description:
     "Politique de confidentialité et protection des données personnelles du site noredai.digital.",
+  alternates: { canonical: "/confidentialite" },
 };
 
 export default function Confidentialite() {
