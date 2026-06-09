@@ -1,789 +1,826 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Check } from "lucide-react";
-import Link from "next/link";
+import { motion, useInView } from "framer-motion";
+import { ArrowRight, Check } from "lucide-react";
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+
+const BOOKING_URL = "https://cal.com/honore-vm9vb7/15min";
+const WHATSAPP_URL = "https://wa.me/33695062099";
+const DARK = "#18181B";
 
 const ease: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease } },
 };
 const stagger = {
-  visible: { transition: { staggerChildren: 0.1 } },
+  visible: { transition: { staggerChildren: 0.08 } },
 };
+
+const TRUST = ["30 min avec Honoré", "100% gratuit", "Sans engagement"];
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Manifesto />
+      <Diagnostic />
+      <Services />
+      <Method />
       <CaseStudies />
-      <SolutionsTeaser />
-      <Pricing />
-      <AboutTeaser />
-      <CTA />
+      <Testimonial />
+      <FinalCTA />
     </>
   );
 }
 
-/* ═══════════════════════════════════════════
-   HERO — editorial-industrial
-   ═══════════════════════════════════════════ */
+/* ──────────────────────────────────────────
+   HERO — fond blanc
+   ────────────────────────────────────────── */
+
+const HERO_AVATARS = [
+  { src: "/sabine-c.jpg", alt: "Sabine C." },
+  { src: "/pascal-d.jpg", alt: "Pascal D." },
+  { src: "/benoit-a.jpg", alt: "Benoit A." },
+];
+
+const HERO_CHIPS = [
+  "Relances automatiques",
+  "Emails IA",
+  "Suivi dossiers",
+  "CRM auto-rempli",
+  "Outils sur mesure",
+];
+
 function Hero() {
-  const tasks = [
-    { time: "45", unit: "MIN", task: "Saisie des données, mise à jour des fiches clients" },
-    { time: "30", unit: "MIN", task: "Mails de suivi, relances, réponses standards" },
-    { time: "25", unit: "MIN", task: "Devis et propositions commerciales" },
-    { time: "20", unit: "MIN", task: "Copier coller entre vos outils" },
-  ];
-
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden hero-gradient">
-      <div className="absolute top-[15%] right-[5%] w-[600px] h-[600px] rounded-full bg-brand-primary/[0.08] blur-[150px]" aria-hidden="true" />
-      <div className="absolute bottom-[15%] left-[10%] w-[400px] h-[400px] rounded-full bg-brand-accent/[0.05] blur-[120px]" aria-hidden="true" />
-
-      {/* Grille éditoriale 12 cols en arrière-plan */}
-      <div className="absolute inset-0 pointer-events-none hidden lg:block" aria-hidden="true">
-        <div className="max-w-7xl mx-auto h-full px-6 lg:px-8">
-          <div className="h-full grid grid-cols-12 gap-6">
-            {[...Array(11)].map((_, i) => (
-              <div key={i} className="border-r border-brand-accent/[0.05]" />
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full pt-32 pb-20 lg:pt-36 lg:pb-28">
+    <section className="pt-28 pb-16 lg:pt-40 lg:pb-28">
+      <div className="max-w-5xl mx-auto px-6 lg:px-8">
         <motion.div initial="hidden" animate="visible" variants={stagger}>
-          {/* Édition label */}
-          <motion.div variants={fadeUp} className="flex items-center gap-4 mb-10 lg:mb-14">
-            <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-brand-accent">
-              Édition 2026 · N° 01
-            </span>
-            <span className="h-px flex-1 max-w-[160px] bg-brand-accent/25" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-muted">
-              NORED AI · Automatisation sur mesure
-            </span>
+          {/* Preuve sociale */}
+          <motion.div variants={fadeUp} className="mb-8">
+            <div className="inline-flex items-center gap-3 bg-gray-50 border border-gray-200 rounded-full py-1.5 pl-1.5 pr-4">
+              <div className="flex">
+                {HERO_AVATARS.map((a, i) => (
+                  <span
+                    key={a.src}
+                    className={`block w-7 h-7 rounded-full border-2 border-gray-50 overflow-hidden bg-gray-200 ${
+                      i === 0 ? "" : "-ml-2"
+                    }`}
+                  >
+                    <Image
+                      src={a.src}
+                      alt={a.alt}
+                      width={28}
+                      height={28}
+                      className="w-full h-full object-cover"
+                    />
+                  </span>
+                ))}
+              </div>
+              <span className="w-px h-4 bg-gray-200 shrink-0" />
+              <span className="text-[13px] text-gray-600 font-medium whitespace-nowrap">
+                <strong className="text-gray-900 font-bold">
+                  3 clients accompagnés
+                </strong>{" "}
+                · Déployé en 5 à 10 jours
+              </span>
+            </div>
           </motion.div>
 
-          {/* H1 éditorial */}
-          <motion.h1 variants={fadeUp} className="mb-12 lg:mb-16">
-            <span className="heading-display text-white block text-[clamp(52px,10vw,156px)] leading-[0.84]">
-              2 heures
-            </span>
-            <span className="heading-display text-white block text-[clamp(52px,10vw,156px)] leading-[0.84]">
-              par jour.
-            </span>
-            <span className="heading-editorial text-brand-accent block text-[clamp(44px,7.5vw,120px)] leading-[0.92] mt-4 lg:mt-6 pl-[0.12em]">
-              Récupérées
-            </span>
-            <span className="heading-display text-white block text-[clamp(36px,6vw,96px)] leading-[0.9] mt-2">
-              sans changer d&apos;outil.
-            </span>
+          <motion.h1
+            variants={fadeUp}
+            className="text-[clamp(36px,6vw,72px)] font-black text-gray-900 tracking-tight leading-[1.05] max-w-4xl"
+          >
+            {"J'"}
+            <span className="text-gradient-brand">automatise</span>
+            {" les tâches répétitives des courtiers en assurance et en prêt"}
           </motion.h1>
 
-          {/* Sub pull quote */}
-          <motion.div variants={fadeUp} className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-6 lg:mb-8">
-            <div className="lg:col-start-2 lg:col-span-7 border-l-2 border-brand-accent pl-6 py-2">
-              <p className="text-brand-body text-lg lg:text-xl leading-relaxed">
-                Saisie, relances, devis, suivi client, collecte de pièces.
-                On construit les assistants IA et les systèmes qui font tourner ces tâches
-                à votre place. Sur vos outils. Déployé en 5 à 10 jours.
-              </p>
-            </div>
+          <motion.p
+            variants={fadeUp}
+            className="mt-8 text-lg lg:text-xl text-gray-500 max-w-2xl leading-relaxed"
+          >
+            Collecte de pièces, relances, suivi dossiers, emails. Je construis ce
+            que votre logiciel de courtage ne fait pas, directement sur vos outils
+            existants.
+          </motion.p>
+
+          <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-2.5">
+            {HERO_CHIPS.map((chip) => (
+              <span key={chip} className="achip">
+                {chip}
+              </span>
+            ))}
           </motion.div>
 
-          {/* Paragraphe entité (SEO brand) */}
-          <motion.div variants={fadeUp} className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10 lg:mb-12">
-            <div className="lg:col-start-2 lg:col-span-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-brand-muted leading-relaxed">
-                NORED AI est l&apos;agence française d&apos;automatisation par IA fondée par
-                Honoré Debavelaere. Elle aide les dirigeants de PME à récupérer 2 heures
-                par jour en automatisant les tâches répétitives, sans changer leurs outils.
-              </p>
-            </div>
+          <motion.div variants={fadeUp} className="mt-10">
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 bg-gray-900 text-white pl-8 pr-6 py-4 rounded-full text-base font-semibold hover:bg-gray-700 transition-colors shadow-sm"
+            >
+              Réserver un audit gratuit
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </motion.div>
 
-          {/* CTAs */}
-          <motion.div variants={fadeUp} className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-20 lg:mb-24">
-            <div className="lg:col-start-2 lg:col-span-11">
-              <div className="flex flex-wrap items-center gap-5 mb-6">
-                <Link
-                  href="/contact"
-                  className="group bg-brand-accent text-white px-9 py-4 font-semibold text-[13px] uppercase tracking-[0.12em] hover:bg-brand-primary transition-all duration-300 inline-flex items-center gap-3 border border-brand-accent hover:border-brand-primary"
-                >
-                  Réserver un appel de 15 min
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="#cas-clients"
-                  className="group text-white text-[13px] uppercase tracking-[0.12em] font-semibold border-b border-brand-accent/60 hover:border-brand-accent pb-1 transition-colors inline-flex items-center gap-2"
-                >
-                  <span className="text-brand-accent">→</span> Voir comment Benoit a récupéré 2h/jour
-                </Link>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.25em] text-brand-muted">
-                <span>Audit gratuit</span>
-                <span className="h-px w-8 bg-brand-accent/30 hidden sm:block" />
-                <span>Garantie 30 jours</span>
-                <span className="h-px w-8 bg-brand-accent/30 hidden sm:block" />
-                <span>Déployé en 10 jours</span>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Task breakdown */}
-          <motion.div variants={fadeUp} className="border-t border-brand-accent/20 pt-10 lg:pt-14">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-              <div className="lg:col-span-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-brand-accent mb-3">
-                  02 · Diagnostic
-                </p>
-                <p className="heading-editorial text-white text-2xl lg:text-[32px] leading-[1.15]">
-                  Ce que votre boîte fait à la main, chaque jour.
-                </p>
-                <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-muted mt-5">
-                  Total · 2h par jour · 10h/sem · 40h/mois
-                </p>
-              </div>
-
-              <div className="lg:col-span-8">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-brand-accent/15">
-                  {tasks.map((t, i) => (
-                    <div
-                      key={i}
-                      className="bg-brand-dark p-6 lg:p-7 flex flex-col justify-between min-h-[150px]"
-                    >
-                      <div className="flex items-baseline gap-1.5">
-                        <span className="heading-display text-brand-accent text-5xl lg:text-6xl leading-none">
-                          {t.time}
-                        </span>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-muted">
-                          {t.unit}
-                        </span>
-                      </div>
-                      <p className="text-brand-body text-[13px] leading-snug mt-4">
-                        {t.task}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+          <motion.div
+            variants={fadeUp}
+            className="mt-6 flex flex-wrap gap-x-8 gap-y-2"
+          >
+            {TRUST.map((item) => (
+              <span
+                key={item}
+                className="flex items-center gap-2 text-sm text-gray-400"
+              >
+                <Check className="w-4 h-4 text-green-500 flex-shrink-0" />
+                {item}
+              </span>
+            ))}
           </motion.div>
         </motion.div>
       </div>
-
-      <motion.div
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-        aria-hidden="true"
-      >
-        <ChevronDown className="w-5 h-5 text-brand-accent/30" />
-      </motion.div>
     </section>
   );
 }
 
-/* ═══════════════════════════════════════════
-   MANIFESTO
-   ═══════════════════════════════════════════ */
-function Manifesto() {
+/* ──────────────────────────────────────────
+   DIAGNOSTIC — fond sombre
+   ────────────────────────────────────────── */
+
+const painPoints = [
+  {
+    time: "30",
+    unit: "min",
+    task: "Relancer vos clients (pièces manquantes, propositions non signées, impayés, renouvellements)",
+  },
+  {
+    time: "25",
+    unit: "min",
+    task: "Suivre l'état de chaque dossier auprès des compagnies et des banques (relances partenaires, vérification d'avancement)",
+  },
+  {
+    time: "20",
+    unit: "min",
+    task: "Rédiger les mêmes emails (suivi post-RDV, présentation d'offre, confirmation, onboarding client)",
+  },
+  {
+    time: "15",
+    unit: "min",
+    task: "Ressaisir vos notes de rendez-vous dans le CRM, classer et organiser les dossiers",
+  },
+];
+
+function Diagnostic() {
   return (
-    <section className="border-y border-brand-accent/15">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
+    <section
+      className="relative py-20 lg:py-28 overflow-hidden"
+      style={{ background: DARK }}
+    >
+      <div className="relative max-w-4xl mx-auto px-6 lg:px-8">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={stagger}
+        >
+          <motion.p
+            variants={fadeUp}
+            className="text-xs font-semibold tracking-[0.15em] uppercase text-gray-500 mb-4"
+          >
+            Le problème
+          </motion.p>
+
+          <motion.h2
+            variants={fadeUp}
+            className="text-3xl lg:text-4xl font-bold text-white tracking-tight"
+          >
+            Chaque jour, ces tâches vous coûtent des heures
+          </motion.h2>
+
+          <motion.p
+            variants={fadeUp}
+            className="mt-4 text-lg text-gray-400 max-w-xl"
+          >
+            Vous le savez. Vous les faites quand même. Parce que personne ne les a
+            automatisées.
+          </motion.p>
+
+          <div className="mt-12 space-y-0">
+            {painPoints.map((point, i) => (
+              <motion.div
+                key={i}
+                variants={fadeUp}
+                className="flex items-baseline gap-6 py-5 border-b border-white/10 last:border-b-0"
+              >
+                <span className="text-3xl lg:text-4xl font-bold text-white tabular-nums w-16 flex-shrink-0">
+                  {point.time}
+                  <span className="text-base font-semibold text-gray-500 ml-1">
+                    {point.unit}
+                  </span>
+                </span>
+                <span className="text-[17px] text-gray-400 leading-relaxed">
+                  {point.task}
+                </span>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.p
+            variants={fadeUp}
+            className="mt-10 text-lg text-white font-semibold"
+          >
+            Plus de{" "}
+            <span className="font-editorial italic text-gradient-brand text-xl">
+              90
+            </span>{" "}
+            minutes par jour. Plus de 8 heures par semaine.
+          </motion.p>
+          <motion.p variants={fadeUp} className="mt-2 text-gray-500">
+            Sur des tâches qui ne nécessitent pas votre expertise.
+          </motion.p>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ──────────────────────────────────────────
+   SERVICES — fond blanc
+   ────────────────────────────────────────── */
+
+const services = [
+  {
+    title: "Automatisations",
+    icon: (
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M21 12a9 9 0 1 1-3-6.7" />
+        <path d="M21 4v4h-4" />
+      </svg>
+    ),
+    description:
+      "Ce qui tourne en fond, sans intervention. Vos relances partent, vos emails s'envoient, votre CRM se met à jour.",
+    features: [
+      "Relances automatiques (pièces manquantes, propositions non signées, impayés, renouvellements)",
+      "Emails de suivi générés et personnalisés par IA après chaque rendez-vous",
+      "CRM auto-rempli : vos notes de RDV deviennent des fiches client",
+    ],
+  },
+  {
+    title: "Outils sur mesure",
+    icon: (
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.1-2.1z" />
+      </svg>
+    ),
+    description:
+      "Ce que vous utilisez au quotidien. Des outils construits pour votre cabinet, pas des logiciels génériques.",
+    features: [
+      "Portail de collecte de documents (vos clients uploadent, relancés automatiquement jusqu'à réception)",
+      "Tableau de bord dossiers (état de chaque dossier auprès des compagnies et banques)",
+      "Tableau de bord portefeuille et suivi des commissions",
+    ],
+  },
+];
+
+function CheckBullet() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  );
+}
+
+function Services() {
+  return (
+    <section className="py-20 lg:py-28" id="services">
+      <div className="max-w-6xl mx-auto px-6 lg:px-8">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={stagger}
+        >
+          <motion.p
+            variants={fadeUp}
+            className="text-xs font-semibold tracking-[0.15em] uppercase text-gray-400 mb-4"
+          >
+            Services
+          </motion.p>
+
+          <motion.h2
+            variants={fadeUp}
+            className="text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight"
+          >
+            Ce que je mets en place
+          </motion.h2>
+
+          <motion.p
+            variants={fadeUp}
+            className="mt-4 text-lg text-gray-500 max-w-xl"
+          >
+            Déployé sur vos outils existants, en 5 à 10 jours.
+          </motion.p>
+
+          <div className="mt-14 grid md:grid-cols-2 gap-6">
+            {services.map((service, i) => (
+              <motion.div key={i} variants={fadeUp}>
+                <div className="scard">
+                  <div className="scard-head">
+                    <span className="scard-ico">{service.icon}</span>
+                    <h3>{service.title}</h3>
+                    <span className="scard-idx">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <p>{service.description}</p>
+                  <ul>
+                    {service.features.map((feature, j) => (
+                      <li key={j}>
+                        <CheckBullet />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.p
+            variants={fadeUp}
+            className="mt-8 text-[15px] text-gray-500 max-w-2xl leading-relaxed"
+          >
+            <span className="font-semibold text-gray-700">
+              + Exploitation de votre portefeuille existant
+            </span>
+            {" : recontact annuel automatisé, détection d'opportunités (échéances, changement de situation), campagnes de recommandation clients."}
+          </motion.p>
+
+          <motion.div variants={fadeUp} className="mt-10 text-center">
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-[15px] font-semibold text-gray-700 border border-gray-300 px-6 py-3 rounded-full hover:bg-gray-50 transition-colors"
+            >
+              Discuter de votre projet
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ──────────────────────────────────────────
+   MÉTHODE — fond sombre, timeline interactive
+   ────────────────────────────────────────── */
+
+const steps = [
+  {
+    number: "01",
+    title: "Diagnostic",
+    tag: "Comprendre",
+    description:
+      "On identifie ce qui vous prend le plus de temps, ce qui se répète et ce qui peut être automatisé rapidement.",
+  },
+  {
+    number: "02",
+    title: "Priorisation",
+    tag: "Prioriser",
+    description:
+      "Je définis les chantiers à plus fort impact avec une vision claire des gains attendus.",
+  },
+  {
+    number: "03",
+    title: "Déploiement",
+    tag: "Construire",
+    description:
+      "Je construis la solution directement dans votre environnement, sans ajouter de complexité.",
+  },
+  {
+    number: "04",
+    title: "Transmission",
+    tag: "Transmettre",
+    description:
+      "Documentation, prise en main et ajustements. Votre équipe dispose d'un système clair et exploitable.",
+  },
+];
+
+function Method() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(timelineRef, { once: true, margin: "-100px" });
+  const [lit, setLit] = useState(-1);
+
+  useEffect(() => {
+    if (!inView) return;
+    const timers = steps.map((_, i) =>
+      setTimeout(() => setLit((prev) => Math.max(prev, i)), 350 + i * 360)
+    );
+    return () => timers.forEach(clearTimeout);
+  }, [inView]);
+
+  return (
+    <section
+      className="relative py-20 lg:py-28 overflow-hidden"
+      id="methode"
+      style={{ background: DARK }}
+    >
+      <div className="relative max-w-4xl mx-auto px-6 lg:px-8">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={stagger}
+        >
+          <motion.p
+            variants={fadeUp}
+            className="text-xs font-semibold tracking-[0.15em] uppercase text-gray-500 mb-4"
+          >
+            Méthode
+          </motion.p>
+
+          <motion.h2
+            variants={fadeUp}
+            className="text-3xl lg:text-4xl font-bold text-white tracking-tight"
+          >
+            Une approche simple, du diagnostic au déploiement
+          </motion.h2>
+
+          <motion.p
+            variants={fadeUp}
+            className="mt-4 text-lg text-gray-400 max-w-xl"
+          >
+            Chaque mission suit une logique claire : comprendre, prioriser,
+            construire et transmettre.
+          </motion.p>
+        </motion.div>
+
+        <div
+          ref={timelineRef}
+          className={`method-timeline mt-14 ${inView ? "run" : ""}`}
+        >
+          <div className="mt-track">
+            <div className="mt-fill" />
+          </div>
+          {steps.map((step, i) => (
+            <div
+              key={step.number}
+              className={`mt-step ${i <= lit ? "lit" : ""}`}
+            >
+              <div className="mt-rail">
+                <span className="mt-node">
+                  <i className="mt-num">{step.number}</i>
+                </span>
+              </div>
+              <div className="mt-card">
+                <div className="mt-card-head">
+                  <h3>{step.title}</h3>
+                  <span className="mt-tag">{step.tag}</span>
+                </div>
+                <p>{step.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
           variants={fadeUp}
-          className="max-w-4xl"
+          className="mt-14"
         >
-          <div className="flex items-center gap-4 mb-8">
-            <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-brand-accent">
-              Manifeste
-            </span>
-            <span className="h-px flex-1 max-w-[120px] bg-brand-accent/25" />
-          </div>
-          <p className="heading-editorial text-[clamp(22px,3.5vw,44px)] text-white leading-[1.25]">
-            Chaque jour, votre boîte copie des données,
-            rédige les mêmes mails, remplit les mêmes champs.{" "}
-            <span className="text-brand-accent">
-              Ce n&apos;est pas un problème de compétences.
-            </span>{" "}
-            C&apos;est un problème d&apos;outils qui n&apos;existent pas encore chez vous.
+          <p className="text-gray-500 mb-5">
+            En 30 minutes, on peut déjà identifier vos meilleurs leviers
+            d&apos;automatisation.
           </p>
-          <div className="mt-8 flex items-start gap-4">
-            <div className="w-10 h-[2px] bg-brand-accent mt-3 shrink-0" />
-            <p className="text-brand-muted text-base leading-relaxed max-w-2xl">
-              On conçoit les assistants IA et les systèmes qui font disparaître ces tâches.
-              Connectés à vos outils, déployés en 5 à 10 jours.
-            </p>
-          </div>
-          <Link
-            href="#cas-clients"
-            className="group inline-flex items-center gap-2 text-brand-accent text-sm font-semibold uppercase tracking-wider mt-8 hover:text-white transition-colors"
+          <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 bg-white text-gray-900 pl-8 pr-6 py-4 rounded-full text-base font-semibold hover:bg-gray-100 transition-colors"
           >
-            Voir ce qu&apos;on a déjà construit
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-          </Link>
+            Réserver l&apos;audit
+            <ArrowRight className="w-4 h-4" />
+          </a>
         </motion.div>
       </div>
     </section>
   );
 }
 
-/* ═══════════════════════════════════════════
-   WHAT WE BUILD
-   ═══════════════════════════════════════════ */
-function SolutionsTeaser() {
-  const solutions = [
-    {
-      num: "01",
-      title: "Assistants IA conversationnels",
-      desc: "Un assistant qui lit vos mails, répond aux questions récurrentes, qualifie vos leads, escalade au bon moment. Entraîné sur votre boîte.",
-      result: "Réponse en 2 min, 24h/24",
-    },
-    {
-      num: "02",
-      title: "Systèmes de devis et propositions",
-      desc: "Formulaire prospect, PDF personnalisé, envoi mail, relance programmée. Votre devis tombe en 2 min au lieu de 30.",
-      result: "30 min → 2 min par devis",
-    },
-    {
-      num: "03",
-      title: "Collecte et onboarding client",
-      desc: "Portail où le client dépose ses pièces. Vérification auto, classement, relance si manquant, notification quand complet.",
-      result: "Dossier complet en 48h",
-    },
-    {
-      num: "04",
-      title: "Mise à jour CRM automatique",
-      desc: "L'IA écoute vos appels, extrait les infos clés, remplit la fiche. Fini la saisie manuelle après chaque rendez-vous.",
-      result: "−45 min/jour par commercial",
-    },
-  ];
+/* ──────────────────────────────────────────
+   RÉALISATIONS — fond blanc
+   ────────────────────────────────────────── */
 
-  return (
-    <section className="section-divider">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={stagger}
-          className="mb-16 lg:mb-20"
-        >
-          <motion.div variants={fadeUp} className="flex items-center gap-4 mb-8">
-            <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-brand-accent">
-              04 · Catalogue
-            </span>
-            <span className="h-px flex-1 max-w-[160px] bg-brand-accent/25" />
-          </motion.div>
-
-          <motion.div variants={fadeUp} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-            <h2 className="lg:col-span-7 heading-display text-white text-[clamp(36px,5.5vw,68px)] leading-[0.92]">
-              Des assistants IA et des systèmes,{" "}
-              <span className="heading-editorial text-brand-accent">sur vos outils.</span>
-            </h2>
-            <p className="lg:col-span-5 text-brand-body text-base lg:text-lg leading-relaxed">
-              Quatre familles d&apos;automatisations qu&apos;on construit sur mesure
-              selon votre métier. Chacune déployée en 5 à 10 jours.
-            </p>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={stagger}
-        >
-          {solutions.map((s, i) => (
-            <motion.div
-              key={i}
-              variants={fadeUp}
-              className="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-8 border-t border-brand-accent/15 last:border-b last:border-brand-accent/15 hover:border-brand-accent/40 transition-colors"
-            >
-              <div className="md:col-span-1">
-                <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-brand-accent/60 group-hover:text-brand-accent transition-colors">
-                  {s.num}
-                </span>
-              </div>
-              <div className="md:col-span-4">
-                <h3 className="heading-display text-white text-xl lg:text-2xl leading-[1.05] group-hover:text-brand-accent transition-colors duration-300">
-                  {s.title}
-                </h3>
-              </div>
-              <div className="md:col-span-4">
-                <p className="text-brand-body text-[15px] leading-relaxed">{s.desc}</p>
-              </div>
-              <div className="md:col-span-3 flex md:items-center md:justify-end">
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-accent border border-brand-accent/40 px-3 py-2">
-                  {s.result}
-                </span>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        <motion.div
-          className="mt-12 flex flex-wrap items-center gap-6"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-        >
-          <Link
-            href="/contact"
-            className="group inline-flex items-center gap-3 text-white text-sm font-semibold uppercase tracking-[0.12em] border-b border-brand-accent/60 pb-1 hover:border-brand-accent transition-colors"
-          >
-            <span className="text-brand-accent">→</span> Voir si votre besoin peut être automatisé
-          </Link>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-/* ═══════════════════════════════════════════
-   CASE STUDIES — Benoit A. + Patrick B.
-   ═══════════════════════════════════════════ */
-type CaseStat = { value: string; unit?: string; label: string };
-
-type CaseCardProps = {
-  number: string;
-  client: string;
-  role: string;
-  title: string;
-  context: string;
-  what: string;
-  stats: CaseStat[];
-  tags: string[];
-};
+const cases = [
+  {
+    client: "Sabine C., courtière en assurance",
+    avatar: "/sabine-c.jpg",
+    problem:
+      "Pour chaque client, Sabine devait ouvrir 5 PDF de compagnies différentes et chercher les mêmes informations à des endroits différents dans chaque contrat. 40 minutes par comparatif, à jongler entre les documents.",
+    solution:
+      "Un outil qui prend les PDF sélectionnés par Sabine et les fusionne en un seul comparatif. Toutes les garanties alignées au même endroit, sur un seul document, prêt à envoyer au client.",
+    stats: [{ value: "40→5", unit: "min", caption: "par comparatif" }],
+  },
+  {
+    client: "Pascal D., courtier en assurance vie",
+    avatar: "/pascal-d.jpg",
+    problem:
+      "Pascal envoyait un email pour demander les pièces, puis relançait 2 à 3 fois par client. Les documents arrivaient en pièce jointe, se perdaient dans la boîte mail, et certains dossiers restaient bloqués des semaines.",
+    solution:
+      "Un portail simple où chaque client voit la liste des pièces à fournir et les dépose lui-même. Le portail relance automatiquement tant que le dossier est incomplet. Pascal voit en un clic quels dossiers sont complets et lesquels attendent.",
+    stats: [
+      { value: "2×", unit: "", caption: "plus rapide à collecter" },
+      { value: "45", unit: "min", caption: "gagnées par jour" },
+    ],
+  },
+];
 
 function CaseStudies() {
   return (
-    <section id="cas-clients" className="bg-brand-surface-alt border-y border-brand-accent/20">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
-        {/* Header section */}
+    <section className="py-20 lg:py-28" id="realisations">
+      <div className="max-w-5xl mx-auto px-6 lg:px-8">
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-80px" }}
           variants={stagger}
-          className="mb-16 lg:mb-20"
         >
-          <motion.div variants={fadeUp} className="flex items-center gap-4 mb-8">
-            <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-brand-accent">
-              03 · Cas clients
-            </span>
-            <span className="h-px flex-1 max-w-[160px] bg-brand-accent/25" />
-          </motion.div>
+          <motion.p
+            variants={fadeUp}
+            className="text-xs font-semibold tracking-[0.15em] uppercase text-gray-400 mb-4"
+          >
+            Réalisations
+          </motion.p>
+
           <motion.h2
             variants={fadeUp}
-            className="heading-display text-white text-[clamp(36px,6vw,80px)] leading-[0.9] max-w-4xl"
+            className="text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight"
           >
-            Ce qu&apos;on a construit{" "}
-            <span className="heading-editorial text-brand-accent">pour des boîtes</span>{" "}
-            comme la vôtre.
+            Des résultats concrets
           </motion.h2>
-        </motion.div>
 
-        {/* Case 1 — Benoit A. */}
-        <CaseCard
-          number="Cas 01"
-          client="Benoit A."
-          role="Coach particuliers · Instagram"
-          title={"Un funnel Instagram qui qualifie, répond et book 24h/24."}
-          context="Entre 50 et 100 DMs par jour dans une fenêtre d'engagement Instagram de 24h. Impossible de tout qualifier à la main. Chaque semaine, des leads chauds perdus entre deux notifications."
-          what="Un système qui lit chaque DM, comprend l'intention du prospect, répond de manière personnalisée et qualifie l'intérêt. Quand le prospect est prêt, il propose automatiquement un créneau d'appel. Tout reste dans la fenêtre 24h d'Instagram."
-          stats={[
-            { value: "2h", unit: "par jour", label: "récupérées, chaque jour" },
-            { value: "0", unit: "lead chaud", label: "oublié dans la fenêtre 24h" },
-            { value: "100%", label: "des DMs qualifiés sans intervention" },
-          ]}
-          tags={["Instagram DM", "IA conversationnelle", "Booking auto"]}
-        />
-
-        {/* Case 2 — Patrick B. */}
-        <CaseCard
-          number="Cas 02"
-          client="Patrick B."
-          role="Revente matériel électrique B2B"
-          title={"Devis en 3 min. Relances auto. Zéro affaire oubliée."}
-          context="15 à 20 devis par semaine, 25 min par devis : tarifs, remises selon profil client, délais de livraison, PDF, envoi, relance à programmer. Une personne à mi-temps qui fait du copier coller, sans valeur ajoutée."
-          what="Formulaire prospect → récupération auto des tarifs selon le profil client → PDF personnalisé → envoi mail instantané → relance J+2 si pas de retour. Plus un suivi auto de chaque affaire dans son outil de gestion."
-          stats={[
-            { value: "3 min", label: "par devis, contre 25 min avant" },
-            { value: "~6h", unit: "par semaine", label: "récupérées sur la partie commerciale" },
-            { value: "0", unit: "relance", label: "oubliée" },
-          ]}
-          tags={["Génération PDF", "Relances auto", "B2B"]}
-        />
-
-        {/* Bridge vers courtiers */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          className="mt-16 lg:mt-20 border-t border-brand-accent/20 pt-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
-        >
-          <p className="text-brand-body text-lg">
-            Vous êtes{" "}
-            <span className="heading-editorial text-brand-accent">courtier en assurance</span> ?
-          </p>
-          <Link
-            href="/courtiers"
-            className="group inline-flex items-center gap-3 text-white text-sm font-semibold uppercase tracking-[0.12em] border-b border-brand-accent/50 pb-1 hover:border-brand-accent transition-colors self-start lg:self-auto"
+          <motion.p
+            variants={fadeUp}
+            className="mt-4 text-lg text-gray-500 max-w-xl"
           >
-            Voir les systèmes construits pour les cabinets de courtage
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-          </Link>
+            Quelques exemples de missions menées pour accélérer l&apos;exécution
+            et réduire le temps perdu.
+          </motion.p>
+
+          <div className="mt-14 space-y-8">
+            {cases.map((c, i) => (
+              <motion.div
+                key={i}
+                variants={fadeUp}
+                className="border border-gray-200 rounded-2xl p-8 lg:p-10"
+              >
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-10 h-10 rounded-full bg-gray-200 flex-shrink-0 overflow-hidden">
+                    <Image
+                      src={c.avatar}
+                      alt={c.client}
+                      width={40}
+                      height={40}
+                      className="object-cover w-full h-full"
+                    />
+                  </div>
+                  <span className="text-sm font-medium text-gray-900">
+                    {c.client}
+                  </span>
+                </div>
+
+                <div className="grid lg:grid-cols-2 gap-8">
+                  <div>
+                    <h4 className="text-sm font-semibold uppercase tracking-widest text-gray-400 mb-3">
+                      Problème
+                    </h4>
+                    <p className="text-[17px] text-gray-600 leading-relaxed">
+                      {c.problem}
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold uppercase tracking-widest text-gray-400 mb-3">
+                      Solution
+                    </h4>
+                    <p className="text-[17px] text-gray-600 leading-relaxed">
+                      {c.solution}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-8 pt-8 border-t border-gray-100 flex flex-wrap gap-12">
+                  {c.stats.map((stat, j) => (
+                    <div key={j}>
+                      <span className="text-4xl lg:text-5xl font-black text-gradient-brand">
+                        {stat.value}
+                      </span>
+                      {stat.unit && (
+                        <span className="text-lg font-semibold text-gray-400 ml-2">
+                          {stat.unit}
+                        </span>
+                      )}
+                      <p className="text-sm text-gray-400 mt-1">
+                        {stat.caption}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>
   );
 }
 
-function CaseCard({ number, client, role, title, context, what, stats, tags }: CaseCardProps) {
+/* ──────────────────────────────────────────
+   TÉMOIGNAGE — fond gris clair
+   ────────────────────────────────────────── */
+
+function Testimonial() {
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-80px" }}
-      variants={stagger}
-      className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 py-12 lg:py-16 border-t border-brand-accent/15 first:border-t-0"
+    <section className="py-16 lg:py-20 bg-gray-50">
+      <div className="max-w-3xl mx-auto px-6 lg:px-8">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={stagger}
+        >
+          <motion.div
+            variants={fadeUp}
+            className="flex flex-col items-center text-center"
+          >
+            <div className="w-14 h-14 rounded-full overflow-hidden mb-5">
+              <Image
+                src="/benoit-a.jpg"
+                alt="Benoit Asso"
+                width={56}
+                height={56}
+                className="object-cover w-full h-full"
+              />
+            </div>
+            <blockquote className="text-xl lg:text-2xl text-gray-700 font-medium leading-relaxed max-w-2xl italic">
+              &ldquo;Honoré a su identifier un besoin chronophage que je
+              n&apos;avais même pas quantifié, et a su en plus d&apos;automatiser
+              la tâche, la structurer me permettant de mettre à l&apos;échelle et
+              développer mon activité. 1h30 gagnée par jour.&rdquo;
+            </blockquote>
+            <p className="mt-5 text-sm font-semibold text-gray-900">
+              Benoit Asso
+            </p>
+            <p className="text-sm text-gray-500">Indépendant</p>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ──────────────────────────────────────────
+   CTA FINAL — fond sombre
+   ────────────────────────────────────────── */
+
+function FinalCTA() {
+  return (
+    <section
+      className="relative py-20 lg:py-28 overflow-hidden"
+      style={{ background: DARK }}
     >
-      {/* Left — meta + title */}
-      <motion.div variants={fadeUp} className="lg:col-span-5">
-        <div className="flex items-center gap-3 mb-6">
-          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-brand-accent">
-            {number}
-          </span>
-          <span className="h-px flex-1 bg-brand-accent/25" />
-        </div>
-        <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-brand-muted mb-3">
-          {client} · {role}
-        </p>
-        <h3 className="heading-display text-white text-[clamp(26px,3.5vw,44px)] leading-[0.95]">
-          {title}
-        </h3>
-        <div className="flex flex-wrap gap-2 mt-6">
-          {tags.map((tag, i) => (
-            <span
-              key={i}
-              className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-muted border border-brand-accent/25 px-3 py-1.5"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      </motion.div>
-
-      {/* Center — narrative */}
-      <motion.div variants={fadeUp} className="lg:col-span-4 space-y-6">
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-accent mb-2">
-            Contexte
-          </p>
-          <p className="text-brand-body text-[15px] leading-relaxed">{context}</p>
-        </div>
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-accent mb-2">
-            Ce qu&apos;on a construit
-          </p>
-          <p className="text-brand-body text-[15px] leading-relaxed">{what}</p>
-        </div>
-      </motion.div>
-
-      {/* Right — stats */}
-      <motion.div variants={fadeUp} className="lg:col-span-3">
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-accent mb-4">
-          Résultat
-        </p>
-        <div className="space-y-px bg-brand-accent/15">
-          {stats.map((s, i) => (
-            <div key={i} className="bg-brand-dark p-5">
-              <div className="flex items-baseline gap-1.5 mb-1.5">
-                <span className="heading-display text-white text-4xl lg:text-5xl leading-none">
-                  {s.value}
-                </span>
-                {s.unit && (
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-muted">
-                    {s.unit}
-                  </span>
-                )}
-              </div>
-              <p className="text-brand-body text-xs leading-snug">{s.label}</p>
-            </div>
-          ))}
-        </div>
-      </motion.div>
-    </motion.div>
-  );
-}
-
-/* ═══════════════════════════════════════════
-   PRICING
-   ═══════════════════════════════════════════ */
-function Pricing() {
-  return (
-    <section className="section-divider">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
+      <div className="relative max-w-3xl mx-auto px-6 lg:px-8 text-center">
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-80px" }}
           variants={stagger}
-          className="mb-16 lg:mb-20"
         >
-          <motion.div variants={fadeUp} className="flex items-center gap-4 mb-8">
-            <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-brand-accent">
-              05 · Investissement
-            </span>
-            <span className="h-px flex-1 max-w-[160px] bg-brand-accent/25" />
-          </motion.div>
           <motion.h2
             variants={fadeUp}
-            className="heading-display text-white text-[clamp(36px,5.5vw,72px)] leading-[0.92] max-w-4xl"
+            className="text-3xl lg:text-4xl font-bold text-white tracking-tight"
           >
-            Un prix clair.{" "}
-            <span className="heading-editorial text-brand-accent">Une garantie nette.</span>
+            Réservez votre audit de 30 minutes
           </motion.h2>
-        </motion.div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={stagger}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-px bg-brand-accent/15"
-        >
-          {/* Audit — gratuit */}
+          <motion.p
+            variants={fadeUp}
+            className="mt-5 text-lg text-gray-400 max-w-xl mx-auto leading-relaxed"
+          >
+            On fait le point sur vos outils, vos process et vos points de
+            friction. Vous repartez avec une vision claire des gains possibles et
+            des actions prioritaires.
+          </motion.p>
+
           <motion.div
             variants={fadeUp}
-            className="lg:col-span-5 bg-brand-dark p-8 lg:p-10"
+            className="mt-8 flex flex-wrap justify-center gap-4"
           >
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-brand-accent mb-6">
-              Audit · Étape 1
-            </p>
-            <div className="flex items-baseline gap-3 mb-6">
-              <span className="heading-display text-white text-[72px] lg:text-[96px] leading-none">
-                Gratuit
-              </span>
-            </div>
-            <p className="text-brand-body text-[15px] leading-relaxed mb-6">
-              15 minutes d&apos;appel. Audit d&apos;une journée type de votre boîte.
-              Chiffrage précis du temps récupérable. Vous repartez avec un plan concret,
-              même si on ne travaille pas ensemble.
-            </p>
-            <ul className="space-y-3">
-              {[
-                "Cartographie de vos process actuels",
-                "Identification des tâches automatisables",
-                "Estimation du temps récupéré par semaine",
-                "Zéro engagement, zéro vente forcée",
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-accent mt-1 shrink-0">
-                    →
-                  </span>
-                  <span className="text-brand-body text-[14px] leading-snug">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Projet — tarif */}
-          <motion.div
-            variants={fadeUp}
-            className="lg:col-span-7 bg-brand-dark p-8 lg:p-10 relative"
-          >
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-brand-accent mb-6">
-              Projet · Étape 2
-            </p>
-            <div className="flex items-baseline gap-3 mb-6">
-              <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-brand-muted">
-                À partir de
-              </span>
-              <span className="heading-display text-white text-[72px] lg:text-[96px] leading-none">
-                900
-              </span>
-              <span className="heading-editorial text-brand-accent text-4xl lg:text-5xl">€</span>
-            </div>
-
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 mb-8">
-              {[
-                "Conception sur mesure",
-                "Déploiement sur vos outils",
-                "Formation personnalisée",
-                "30 jours de suivi inclus",
-              ].map((item, i) => (
-                <li key={i} className="flex items-center gap-3">
-                  <Check className="w-4 h-4 text-brand-accent shrink-0" aria-hidden="true" />
-                  <span className="text-brand-body text-[14px]">{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="border-l-2 border-brand-accent pl-5 py-2 mb-8">
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-brand-accent mb-2">
-                Garantie résultat
-              </p>
-              <p className="heading-editorial text-white text-lg lg:text-xl leading-[1.3]">
-                Si au bout d&apos;un mois l&apos;automatisation n&apos;a pas tenu sa promesse,
-                vous êtes <span className="text-brand-accent">remboursé.</span>
-              </p>
-            </div>
-
-            <Link
-              href="/contact"
-              className="group bg-brand-accent text-white px-9 py-4 font-semibold text-[13px] uppercase tracking-[0.12em] hover:bg-brand-primary transition-all duration-300 inline-flex items-center gap-3 border border-brand-accent hover:border-brand-primary"
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 bg-white text-gray-900 pl-8 pr-6 py-4 rounded-full text-base font-semibold hover:bg-gray-100 transition-colors"
             >
-              Réserver l&apos;audit gratuit
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-            </Link>
+              Réserver un appel
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 bg-[#1A3A2A] border border-[#25D366]/30 text-white pl-8 pr-6 py-4 rounded-full text-base font-medium hover:bg-[#1F4D32] transition-colors"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+              Écrire sur WhatsApp
+            </a>
           </motion.div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
 
-/* ═══════════════════════════════════════════
-   ABOUT TEASER
-   ═══════════════════════════════════════════ */
-function AboutTeaser() {
-  return (
-    <section className="section-divider bg-brand-surface-alt">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={stagger}
-          className="mb-14 lg:mb-16"
-        >
-          <motion.div variants={fadeUp} className="flex items-center gap-4">
-            <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-brand-accent">
-              06 · Fondateur
-            </span>
-            <span className="h-px flex-1 max-w-[160px] bg-brand-accent/25" />
+          <motion.div
+            variants={fadeUp}
+            className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-2"
+          >
+            {TRUST.map((item) => (
+              <span
+                key={item}
+                className="flex items-center gap-2 text-sm text-gray-500"
+              >
+                <Check className="w-4 h-4 text-green-500 flex-shrink-0" />
+                {item}
+              </span>
+            ))}
           </motion.div>
-        </motion.div>
 
-        <motion.div
-          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp} className="lg:col-span-4">
-            <div className="relative aspect-[3/4] max-w-[320px] overflow-hidden">
+          <motion.div
+            variants={fadeUp}
+            className="mt-14 flex flex-col items-center gap-4"
+          >
+            <div className="w-16 h-16 rounded-full overflow-hidden ring-2 ring-white/10">
               <Image
                 src="/honore.jpg"
                 alt="Honoré Debavelaere"
-                fill
-                className="object-cover object-top grayscale hover:grayscale-0 transition-all duration-700"
-                sizes="320px"
+                width={64}
+                height={64}
+                className="object-cover w-full h-full"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/70 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/80">
-                  Honoré Debavelaere · 19 ans
-                </p>
-              </div>
             </div>
-          </motion.div>
-
-          <motion.div variants={fadeUp} className="lg:col-span-7 lg:col-start-6">
-            <h2 className="heading-display text-white text-[clamp(32px,4vw,52px)] leading-[0.95] mb-8">
-              J&apos;ai 19 ans.{" "}
-              <span className="heading-editorial text-brand-accent">J&apos;automatise</span>{" "}
-              depuis mes 16 ans.
-            </h2>
-            <p className="text-brand-body text-lg leading-relaxed max-w-xl mb-5">
-              À 16 ans, j&apos;ai lancé mon premier business d&apos;achat revente. J&apos;ai vite compris
-              que ce qui bouffait mon temps, ce n&apos;était pas vendre. C&apos;était tout ce qui
-              tournait autour : compiler, saisir, relancer, formater.
-            </p>
-            <p className="text-brand-body text-lg leading-relaxed max-w-xl mb-8">
-              J&apos;ai automatisé, pour moi d&apos;abord. Aujourd&apos;hui, je construis ces systèmes
-              pour des dirigeants de PME et des indépendants qui veulent récupérer leur temps de vente.
-              Pas du conseil. Du concret, déployé en 10 jours.
-            </p>
-            <Link
-              href="/a-propos"
-              className="group inline-flex items-center gap-3 text-white text-sm font-semibold uppercase tracking-[0.12em] border-b border-brand-accent/60 pb-1 hover:border-brand-accent transition-colors"
-            >
-              <span className="text-brand-accent">→</span> En savoir plus
-            </Link>
-          </motion.div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-/* ═══════════════════════════════════════════
-   CTA FINAL
-   ═══════════════════════════════════════════ */
-function CTA() {
-  return (
-    <section className="relative overflow-hidden hero-gradient">
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-brand-accent/[0.08] blur-[160px] rounded-full" aria-hidden="true" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-36">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp} className="flex items-center gap-4 mb-10">
-            <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-brand-accent">
-              07 · Prochaine étape
-            </span>
-            <span className="h-px flex-1 max-w-[160px] bg-brand-accent/25" />
-          </motion.div>
-
-          <motion.h2
-            variants={fadeUp}
-            className="heading-display text-white text-[clamp(44px,8vw,120px)] leading-[0.86] mb-10 max-w-5xl"
-          >
-            Deux heures par jour.{" "}
-            <span className="heading-editorial text-brand-accent">Récupérables.</span>{" "}
-            Ça vous intéresse ?
-          </motion.h2>
-
-          <motion.div variants={fadeUp} className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
-            <div className="lg:col-span-7 lg:col-start-2 border-l-2 border-brand-accent pl-6">
-              <p className="text-brand-body text-lg lg:text-xl leading-relaxed">
-                15 minutes d&apos;appel. Audit d&apos;une journée type. Chiffrage précis
-                du temps récupérable dans votre boîte. Aucune vente forcée.
+            <div>
+              <p className="text-base font-semibold text-white">
+                Honoré Debavelaere
+              </p>
+              <p className="text-sm text-gray-500">
+                Automatisation IA pour courtiers en assurance et en prêt
               </p>
             </div>
-          </motion.div>
-
-          <motion.div variants={fadeUp} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-start-2 lg:col-span-11 flex flex-wrap items-center gap-5">
-              <Link
-                href="/contact"
-                className="group bg-brand-accent text-white px-10 py-5 font-semibold text-[13px] uppercase tracking-[0.12em] hover:bg-brand-primary transition-all duration-300 inline-flex items-center gap-3 border border-brand-accent hover:border-brand-primary"
+            <div className="flex items-center gap-4">
+              <a
+                href="https://fr.linkedin.com/in/honor%C3%A9-debavelaere-bb14ba230"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium text-gray-400 hover:text-white transition-colors"
               >
-                Réserver l&apos;appel gratuit
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-              </Link>
-              <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-brand-muted">
-                Ou écrivez à honore@noredai.digital
-              </span>
+                LinkedIn
+              </a>
+              <span className="text-gray-600">·</span>
+              <a
+                href="mailto:honore@noredai.digital"
+                className="text-sm font-medium text-gray-400 hover:text-white transition-colors"
+              >
+                Email
+              </a>
             </div>
           </motion.div>
         </motion.div>

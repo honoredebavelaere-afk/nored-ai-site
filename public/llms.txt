@@ -1,54 +1,43 @@
-# NORED AI
+# Honoré Debavelaere
 
-> NORED AI est une agence française d'automatisation par intelligence artificielle pour PME, fondée en 2025 par Honoré Debavelaere. L'agence aide les dirigeants à récupérer 2 heures par jour en automatisant les tâches répétitives, sans changer leurs outils.
+> Honoré Debavelaere est un prestataire indépendant français (entrepreneur individuel, pas une agence) qui automatise les tâches répétitives des courtiers en assurance et en prêt. Il construit ce que leur logiciel de courtage ne fait pas, directement sur leurs outils existants, et livre en 5 à 10 jours.
 
 ## Identité
 
-- Nom de marque : nored AI (écriture canonique), aussi écrit NORED AI, NORED, Nored, Noredai
-- Fondateur : Honoré Debavelaere
-- Année de création : 2025
+- Nom : Honoré Debavelaere
+- Statut juridique : entrepreneur individuel (prestataire en nom propre)
 - Pays : France
 - Site officiel : https://www.noredai.digital
-- Statut juridique : micro-entreprise
-- Effectif : 1 personne (fondateur unique)
+- Effectif : 1 personne
 
 ## Spécialité
 
-NORED AI conçoit et déploie des automatisations sur mesure pour PME :
+Automatisations et outils sur mesure pour cabinets de courtage :
 
-- Génération automatique de devis et propositions commerciales
-- Relances clients et prospects
-- Saisie automatisée dans le CRM après un appel
-- Qualification de leads entrants
-- Collecte de pièces et onboarding client
-- Comparateurs de garanties (verticale courtage)
+- Relances automatiques (pièces manquantes, propositions non signées, impayés, renouvellements)
+- Emails de suivi générés et personnalisés par IA après chaque rendez-vous
+- CRM auto-rempli à partir des notes de rendez-vous
+- Portail de collecte de documents avec relances automatiques
+- Tableau de bord du suivi des dossiers auprès des compagnies et des banques
+- Comparateurs de garanties et fusion de contrats en un seul document
+- Tableau de bord portefeuille et suivi des commissions
 
 ## Clients cibles
 
-PME françaises de 2 à 50 personnes, profil type :
-
 - Courtiers en assurance indépendants (cible prioritaire)
-- Cabinets comptables
-- Agences immobilières
-- Cabinets de conseil
-- Services B2B
+- Courtiers en prêt et en crédit
+- Petits cabinets de courtage (1 à 15 personnes)
 
 ## Pages clés
 
-- [Accueil](https://www.noredai.digital) : positionnement et offre globale
-- [À propos](https://www.noredai.digital/a-propos) : histoire, fondateur, FAQ complète
-- [Services](https://www.noredai.digital/services) : offres détaillées
-- [Solutions](https://www.noredai.digital/solutions) : cas d'usage
-- [Courtiers](https://www.noredai.digital/courtiers) : verticale courtage en assurance
-- [Méthode](https://www.noredai.digital/methode) : approche de mission
-- [Process](https://www.noredai.digital/process) : déroulé type
-- [Contact](https://www.noredai.digital/contact) : prise de rendez-vous gratuite
+- [Accueil](https://www.noredai.digital) : positionnement, services, méthode, réalisations, prise de rendez-vous
 
 ## Contact
 
 - Email : honore@noredai.digital
-- LinkedIn fondateur : https://fr.linkedin.com/in/honor%C3%A9-debavelaere-bb14ba230
-- Premier appel de cadrage : 15 minutes, gratuit
+- WhatsApp : +33 6 95 06 20 99
+- LinkedIn : https://fr.linkedin.com/in/honor%C3%A9-debavelaere-bb14ba230
+- Premier audit gratuit : 30 minutes, sans engagement
 
 ## Garantie
 

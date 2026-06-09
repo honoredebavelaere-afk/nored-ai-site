@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "NORED AI — Libérez 2h par jour grâce à l'IA";
+export const alt =
+  "Honoré Debavelaere — Automatisation IA pour courtiers en assurance et en prêt";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,7 +17,7 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "80px",
-          background: "linear-gradient(160deg, #08091A 0%, #0C1240 60%, #162080 100%)",
+          background: "#18181B",
           color: "#FFFFFF",
           fontFamily: "system-ui, -apple-system, sans-serif",
         }}
@@ -26,46 +27,43 @@ export default function OpengraphImage() {
             display: "flex",
             alignItems: "center",
             gap: "16px",
-            fontSize: "20px",
-            letterSpacing: "0.3em",
+            fontSize: "22px",
+            letterSpacing: "0.18em",
             textTransform: "uppercase",
-            color: "#4B72E8",
-            fontWeight: 600,
+            color: "#7C8DF0",
+            fontWeight: 700,
           }}
         >
-          <span>NORED AI</span>
-          <span style={{ color: "rgba(255,255,255,0.3)" }}>·</span>
-          <span style={{ color: "rgba(255,255,255,0.6)" }}>Édition 2026</span>
+          <span>Honoré Debavelaere</span>
         </div>
 
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "8px",
+            gap: "4px",
           }}
         >
           <div
             style={{
-              fontSize: "112px",
+              fontSize: "84px",
               fontWeight: 800,
-              lineHeight: 1,
+              lineHeight: 1.05,
               letterSpacing: "-0.02em",
             }}
           >
-            Libérez 2 heures
+            J&apos;automatise les tâches
           </div>
           <div
             style={{
-              fontSize: "112px",
+              fontSize: "84px",
               fontWeight: 800,
-              lineHeight: 1,
+              lineHeight: 1.05,
               letterSpacing: "-0.02em",
-              color: "#4B72E8",
-              fontStyle: "italic",
+              color: "#7C8DF0",
             }}
           >
-            par jour.
+            répétitives des courtiers.
           </div>
         </div>
 
@@ -74,11 +72,11 @@ export default function OpengraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "flex-end",
-            fontSize: "22px",
+            fontSize: "24px",
             color: "rgba(255,255,255,0.6)",
           }}
         >
-          <div>Agence d&apos;automatisation IA pour PME</div>
+          <div>Assurance et prêt · Déployé en 5 à 10 jours</div>
           <div>noredai.digital</div>
         </div>
       </div>
