@@ -1,9 +1,11 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowRight, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
+import PortalMock, { type Step } from "@/components/PortalMock";
+import CrmMock from "@/components/CrmMock";
 
 const BOOKING_URL = "https://cal.com/honore-vm9vb7/15min";
 const WHATSAPP_URL = "https://wa.me/33695062099";
@@ -26,6 +28,7 @@ export default function Home() {
       <Hero />
       <Diagnostic />
       <Services />
+      <TwoScreens />
       <Method />
       <CaseStudies />
       <Testimonial />
@@ -54,7 +57,7 @@ const HERO_CHIPS = [
 
 function Hero() {
   return (
-    <section className="pt-28 pb-16 lg:pt-40 lg:pb-28">
+    <section className="pt-24 pb-12 lg:pt-40 lg:pb-28">
       <div className="max-w-5xl mx-auto px-6 lg:px-8">
         <motion.div initial="hidden" animate="visible" variants={stagger}>
           {/* Preuve sociale */}
@@ -82,8 +85,11 @@ function Hero() {
               <span className="text-[13px] text-gray-600 font-medium whitespace-nowrap">
                 <strong className="text-gray-900 font-bold">
                   3 clients accompagnés
-                </strong>{" "}
-                · Déployé en 5 à 10 jours
+                </strong>
+                <span className="hidden sm:inline">
+                  {" · "}
+                  Déployé en 5 à 10 jours
+                </span>
               </span>
             </div>
           </motion.div>
@@ -154,29 +160,29 @@ const painPoints = [
   {
     time: "30",
     unit: "min",
-    task: "Relancer vos clients (pièces manquantes, propositions non signées, impayés, renouvellements)",
+    task: "Relancer vos clients : pièces manquantes, propositions non signées, impayés",
   },
   {
     time: "25",
     unit: "min",
-    task: "Suivre l'état de chaque dossier auprès des compagnies et des banques (relances partenaires, vérification d'avancement)",
+    task: "Suivre l'avancement de chaque dossier auprès des compagnies et des banques",
   },
   {
     time: "20",
     unit: "min",
-    task: "Rédiger les mêmes emails (suivi post-RDV, présentation d'offre, confirmation, onboarding client)",
+    task: "Rédiger les mêmes emails de suivi après chaque rendez-vous",
   },
   {
     time: "15",
     unit: "min",
-    task: "Ressaisir vos notes de rendez-vous dans le CRM, classer et organiser les dossiers",
+    task: "Ressaisir vos notes de rendez-vous dans le CRM",
   },
 ];
 
 function Diagnostic() {
   return (
     <section
-      className="relative py-20 lg:py-28 overflow-hidden"
+      className="relative py-14 lg:py-28 overflow-hidden"
       style={{ background: DARK }}
     >
       <div className="relative max-w-4xl mx-auto px-6 lg:px-8">
@@ -271,8 +277,8 @@ const services = [
     description:
       "Ce qui tourne en fond, sans intervention. Vos relances partent, vos emails s'envoient, votre CRM se met à jour.",
     features: [
-      "Relances automatiques (pièces manquantes, propositions non signées, impayés, renouvellements)",
-      "Emails de suivi générés et personnalisés par IA après chaque rendez-vous",
+      "Relances automatiques de vos clients et de vos partenaires",
+      "Emails de suivi rédigés pour vous après chaque rendez-vous",
       "CRM auto-rempli : vos notes de RDV deviennent des fiches client",
     ],
   },
@@ -295,8 +301,8 @@ const services = [
     description:
       "Ce que vous utilisez au quotidien. Des outils construits pour votre cabinet, pas des logiciels génériques.",
     features: [
-      "Portail de collecte de documents (vos clients uploadent, relancés automatiquement jusqu'à réception)",
-      "Tableau de bord dossiers (état de chaque dossier auprès des compagnies et banques)",
+      "Portail de collecte de pièces, avec relance automatique jusqu'à réception",
+      "Tableau de bord de l'état de vos dossiers en cours",
       "Tableau de bord portefeuille et suivi des commissions",
     ],
   },
@@ -319,7 +325,7 @@ function CheckBullet() {
 
 function Services() {
   return (
-    <section className="py-20 lg:py-28" id="services">
+    <section className="py-14 lg:py-28" id="services">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <motion.div
           initial="hidden"
@@ -380,7 +386,7 @@ function Services() {
             <span className="font-semibold text-gray-700">
               + Exploitation de votre portefeuille existant
             </span>
-            {" : recontact annuel automatisé, détection d'opportunités (échéances, changement de situation), campagnes de recommandation clients."}
+            {" : recontact annuel automatisé, détection des échéances et campagnes de recommandation."}
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-10 text-center">
@@ -401,60 +407,134 @@ function Services() {
 }
 
 /* ──────────────────────────────────────────
-   MÉTHODE — fond sombre, timeline interactive
+   DEUX ÉCRANS — le même dossier vu par le client et par le courtier
+   Cabinet fictif (Nexora), cohérent avec la capture du portail.
    ────────────────────────────────────────── */
 
-const steps = [
+/* Barre de fenêtre macOS : pastilles fermer, réduire, agrandir. */
+function MacBar({ dark = false }: { dark?: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`flex items-center gap-2 px-4 py-3 border-b ${
+        dark ? "bg-[#1E1F23] border-[#2A2C31]" : "bg-[#F3F4F6] border-gray-200"
+      }`}
+    >
+      <span className="w-3 h-3 rounded-full bg-[#FF5F57] ring-1 ring-inset ring-black/10" />
+      <span className="w-3 h-3 rounded-full bg-[#FEBC2E] ring-1 ring-inset ring-black/10" />
+      <span className="w-3 h-3 rounded-full bg-[#28C840] ring-1 ring-inset ring-black/10" />
+    </div>
+  );
+}
+
+/* Les cinq étapes du même dossier. Un seul sélecteur pilote les deux écrans,
+   pour montrer que le portail et le tableau du courtier sont liés.
+   Pas de défilement automatique : on ouvre sur l'étape la plus parlante. */
+const STEPS: { key: Step; label: string; lead: string; punch: string }[] = [
   {
-    number: "01",
-    title: "Diagnostic",
-    tag: "Comprendre",
-    description:
-      "On identifie ce qui vous prend le plus de temps, ce qui se répète et ce qui peut être automatisé rapidement.",
+    key: "depart",
+    label: "À fournir",
+    lead: "Claire accepte le devis et reçoit son lien. Elle voit tout de suite les trois pièces attendues.",
+    punch: "Rien à installer, aucun compte à créer.",
   },
   {
-    number: "02",
-    title: "Priorisation",
-    tag: "Prioriser",
-    description:
-      "Je définis les chantiers à plus fort impact avec une vision claire des gains attendus.",
+    key: "envoi",
+    label: "Envoi",
+    lead: "Claire prend sa carte d'identité en photo depuis son téléphone.",
+    punch: "La ligne change aussitôt dans votre tableau.",
   },
   {
-    number: "03",
-    title: "Déploiement",
-    tag: "Construire",
-    description:
-      "Je construis la solution directement dans votre environnement, sans ajouter de complexité.",
+    key: "attente",
+    label: "Vérification",
+    lead: "La pièce arrive chez Léa. Claire sait qu'on lui répond sous 24 heures.",
+    punch: "Elle n'appelle pas pour savoir si c'est bien arrivé.",
   },
   {
-    number: "04",
-    title: "Transmission",
-    tag: "Transmettre",
-    description:
-      "Documentation, prise en main et ajustements. Votre équipe dispose d'un système clair et exploitable.",
+    key: "refus",
+    label: "Refusée",
+    lead: "Léa refuse la pièce depuis son tableau. Claire voit le motif sur son lien et redépose.",
+    punch: "Aucun mail, aucun appel.",
+  },
+  {
+    key: "complet",
+    label: "Complet",
+    lead: "Les trois pièces sont validées, le dossier passe à la signature.",
+    punch: "Sans une seule relance écrite à la main.",
   },
 ];
 
-function Method() {
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(timelineRef, { once: true, margin: "-100px" });
-  const [lit, setLit] = useState(-1);
-
+function StepPicker({ step, onChange }: { step: Step; onChange: (s: Step) => void }) {
+  const i = STEPS.findIndex((s) => s.key === step);
+  const list = useRef<HTMLDivElement>(null);
+  /* Sur mobile, la liste déborde : on la fait glisser jusqu'à l'étape active,
+     sans faire défiler la page. */
   useEffect(() => {
-    if (!inView) return;
-    const timers = steps.map((_, i) =>
-      setTimeout(() => setLit((prev) => Math.max(prev, i)), 350 + i * 360)
-    );
-    return () => timers.forEach(clearTimeout);
-  }, [inView]);
+    const el = list.current;
+    const btn = el?.children[i] as HTMLElement | undefined;
+    if (!el || !btn) return;
+    const target = btn.offsetLeft - (el.clientWidth - btn.offsetWidth) / 2;
+    el.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+  }, [i]);
+  const go = (d: number) => onChange(STEPS[(i + d + STEPS.length) % STEPS.length].key);
+  const arrow =
+    "flex-none w-9 h-9 rounded-full border border-gray-300 bg-white items-center justify-center text-gray-500 transition-colors hover:text-gray-900 hover:border-gray-400";
+  return (
+    <div className="flex items-center gap-2">
+      <button type="button" onClick={() => go(-1)} aria-label="Étape précédente" className={`${arrow} hidden sm:flex`}>
+        <ChevronLeft className="w-4 h-4" />
+      </button>
+      <div
+        ref={list}
+        role="tablist"
+        aria-label="Étapes du dossier"
+        className="flex-1 min-w-0 flex gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") go(1);
+          if (e.key === "ArrowLeft") go(-1);
+        }}
+      >
+        {STEPS.map((s, n) => {
+          const active = s.key === step;
+          return (
+            <button
+              key={s.key}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              tabIndex={active ? 0 : -1}
+              onClick={() => onChange(s.key)}
+              className={`flex-none flex items-center gap-2 rounded-full px-3 sm:px-3.5 py-2 text-[13px] sm:text-sm font-medium transition-colors ${
+                active
+                  ? "bg-gray-900 text-white"
+                  : "bg-white text-gray-600 border border-gray-200 hover:border-gray-300 hover:text-gray-900"
+              }`}
+            >
+              <span
+                className={`hidden sm:flex w-5 h-5 rounded-full text-[11px] font-semibold items-center justify-center ${
+                  active ? "bg-white/15 text-white" : "bg-gray-100 text-gray-500"
+                }`}
+              >
+                {n + 1}
+              </span>
+              {s.label}
+            </button>
+          );
+        })}
+      </div>
+      <button type="button" onClick={() => go(1)} aria-label="Étape suivante" className={`${arrow} hidden sm:flex`}>
+        <ChevronRight className="w-4 h-4" />
+      </button>
+    </div>
+  );
+}
+
+function TwoScreens() {
+  const [step, setStep] = useState<Step>("refus");
+  const current = STEPS.find((s) => s.key === step)!;
 
   return (
-    <section
-      className="relative py-20 lg:py-28 overflow-hidden"
-      id="methode"
-      style={{ background: DARK }}
-    >
-      <div className="relative max-w-4xl mx-auto px-6 lg:px-8">
+    <section className="py-14 lg:py-28 bg-gray-50" id="apercu">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -463,75 +543,266 @@ function Method() {
         >
           <motion.p
             variants={fadeUp}
-            className="text-xs font-semibold tracking-[0.15em] uppercase text-gray-500 mb-4"
+            className="text-xs font-semibold tracking-[0.15em] uppercase text-gray-400 mb-4"
           >
-            Méthode
+            Concrètement
           </motion.p>
 
           <motion.h2
             variants={fadeUp}
-            className="text-3xl lg:text-4xl font-bold text-white tracking-tight"
+            className="text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight"
           >
-            Une approche simple, du diagnostic au déploiement
+            Un dossier, deux écrans
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
-            className="mt-4 text-lg text-gray-400 max-w-xl"
+            className="mt-4 text-lg text-gray-500 max-w-2xl"
           >
-            Chaque mission suit une logique claire : comprendre, prioriser,
-            construire et transmettre.
+            Votre client dépose ses pièces sur un lien à vos couleurs. Vous
+            suivez tout depuis votre tableau de bord, qui se met à jour seul.
+            Choisissez une étape, les deux écrans suivent.
+          </motion.p>
+
+          <motion.div variants={fadeUp} className="mt-8 lg:mt-10 xl:-mx-16">
+            <StepPicker step={step} onChange={setStep} />
+          </motion.div>
+
+          <motion.figure variants={fadeUp} className="mt-5 xl:-mx-16">
+            <figcaption className="mb-3 text-sm font-semibold text-gray-700">
+              Ce que voit votre client
+            </figcaption>
+            <div className="rounded-xl border border-gray-200 bg-white shadow-md overflow-hidden">
+              <MacBar />
+              <PortalMock step={step} />
+            </div>
+          </motion.figure>
+
+          <motion.p
+            variants={fadeUp}
+            aria-live="polite"
+            className="mt-12 lg:mt-16 text-[19px] text-gray-700 leading-relaxed max-w-3xl min-h-[3.5em]"
+          >
+            {current.lead}{" "}
+            <span className="font-semibold text-gray-900">{current.punch}</span>
+          </motion.p>
+
+          <motion.div variants={fadeUp} className="mt-6 xl:-mx-16">
+            <StepPicker step={step} onChange={setStep} />
+          </motion.div>
+
+          <motion.figure variants={fadeUp} className="mt-5 xl:-mx-16">
+            <figcaption className="mb-3 text-sm font-semibold text-gray-700">
+              Ce que vous voyez
+            </figcaption>
+            <div className="rounded-xl border border-[#2A2C31] bg-[#141518] shadow-md overflow-hidden">
+              <MacBar dark />
+              <CrmMock step={step} />
+            </div>
+          </motion.figure>
+
+          <motion.p variants={fadeUp} className="mt-4 text-[13px] text-gray-400">
+            Cabinet et dossiers fictifs, créés pour la démonstration.
           </motion.p>
         </motion.div>
+      </div>
+    </section>
+  );
+}
 
-        <div
-          ref={timelineRef}
-          className={`method-timeline mt-14 ${inView ? "run" : ""}`}
-        >
-          <div className="mt-track">
-            <div className="mt-fill" />
-          </div>
-          {steps.map((step, i) => (
-            <div
-              key={step.number}
-              className={`mt-step ${i <= lit ? "lit" : ""}`}
-            >
-              <div className="mt-rail">
-                <span className="mt-node">
-                  <i className="mt-num">{step.number}</i>
-                </span>
-              </div>
-              <div className="mt-card">
-                <div className="mt-card-head">
-                  <h3>{step.title}</h3>
-                  <span className="mt-tag">{step.tag}</span>
-                </div>
-                <p>{step.description}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+/* ──────────────────────────────────────
+   DÉROULÉ — calendrier de mission (remplace l'ancienne section Méthode)
+   Colonnes type semaine d'agenda, cartes décalées en diagonale.
+   ────────────────────────────────────── */
 
+type CalCol = {
+  head: string;
+  label: string;
+  offset: number;
+  avatar?: string;
+  icon?: "meet" | "whatsapp" | "n8n";
+  green?: boolean;
+  last?: boolean;
+};
+
+/* Logos des outils réellement utilisés pendant la mission.
+   Meet pour les visios, WhatsApp pour les retours et la maintenance. */
+function IcoMeet() {
+  return (
+    <svg viewBox="0 0 87 72" aria-hidden="true" focusable="false">
+      <path fill="#00832d" d="M49.5 36l8.9 10.2 12-7.7 2-17.2L49.5 36z" />
+      <path fill="#0066da" d="M0 51.5V66c0 3.3 2.7 6 6 6h14.5l3-11-3-9.5-9.9-3L0 51.5z" />
+      <path fill="#e94235" d="M20.5 0L0 20.5l10.6 3 9.9-3 2.9-9.4L20.5 0z" />
+      <path fill="#2684fc" d="M20.5 20.5H0v31h20.5v-31z" />
+      <path
+        fill="#00ac47"
+        d="M82.6 8.2L69.4 19v19.5l13.3 10.8c2 1.6 4.9.1 4.9-2.4V10.6c0-2.6-3-4-5-2.4zM49.5 36v15.5h-29V72h43c3.3 0 6-2.7 6-6V54.8L49.5 36z"
+      />
+      <path fill="#ffba00" d="M63.5 0h-43v20.5h29V39l20.4-16.6V6c0-3.3-2.7-6-6-6z" />
+    </svg>
+  );
+}
+
+function IcoN8n() {
+  return (
+    <svg viewBox="0 0 24 24" fill="#EA4B71" aria-hidden="true" focusable="false">
+      <path d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632" />
+    </svg>
+  );
+}
+
+function IcoWhatsApp() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  );
+}
+
+const calCols: CalCol[] = [
+  {
+    head: "Jour 1",
+    label: "Premier contact",
+    offset: 0,
+    avatar: "/honore.jpg",
+    icon: "meet",
+  },
+  {
+    head: "Jour 2",
+    label: "Votre plan chiffré",
+    offset: 52,
+  },
+  {
+    head: "Jours 3 à 7",
+    label: "Je construis sur vos outils",
+    offset: 104,
+    icon: "n8n",
+  },
+  {
+    head: "Jour 8",
+    label: "Prise en main",
+    offset: 156,
+    avatar: "/honore.jpg",
+    icon: "meet",
+  },
+  {
+    head: "Jours 9 et 10",
+    label: "Mise en production",
+    offset: 208,
+  },
+  {
+    head: "Jour 40",
+    label: "Point d'optimisation, non facturé",
+    offset: 260,
+    avatar: "/honore.jpg",
+    icon: "whatsapp",
+    green: true,
+    last: true,
+  },
+];
+
+function Method() {
+  return (
+    <section
+      className="py-14 lg:py-28"
+      id="methode"
+      style={{ background: "#FBFAF7" }}
+    >
+      <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          variants={fadeUp}
-          className="mt-14"
+          variants={stagger}
         >
-          <p className="text-gray-500 mb-5">
-            En 30 minutes, on peut déjà identifier vos meilleurs leviers
-            d&apos;automatisation.
-          </p>
-          <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 bg-white text-gray-900 pl-8 pr-6 py-4 rounded-full text-base font-semibold hover:bg-gray-100 transition-colors"
+          <motion.p
+            variants={fadeUp}
+            className="text-xs font-semibold tracking-[0.15em] uppercase text-gray-400 mb-4"
           >
-            Réserver l&apos;audit
-            <ArrowRight className="w-4 h-4" />
-          </a>
+            Déroulé
+          </motion.p>
+
+          <motion.h2
+            variants={fadeUp}
+            className="text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight"
+          >
+            De l&apos;audit à la mise en production, en 10 jours
+          </motion.h2>
+
+          <motion.p
+            variants={fadeUp}
+            className="mt-4 text-lg text-gray-500 max-w-2xl"
+          >
+            Vous n&apos;avez rien à faire entre le Jour 2 et le Jour 8. Et un
+            mois après, on refait un point ensemble, sans facturer.
+          </motion.p>
+
+          <motion.div variants={fadeUp} className="mt-10 lg:mt-14">
+            <div className="cal">
+              <ol className="cal-grid">
+                {calCols.map((col) => (
+                  <li
+                    key={col.head}
+                    className={`cal-col${col.last ? " is-last" : ""}`}
+                  >
+                    <div className="cal-head">{col.head}</div>
+                    <div className="cal-body">
+                      <div
+                        className={`cal-ev${col.green ? " is-green" : ""}`}
+                        style={{ marginTop: col.offset }}
+                      >
+                        <div
+                          className={`cal-card${
+                            col.icon ? " has-ico" : ""
+                          }`}
+                        >
+                          {col.icon && (
+                            <span
+                              className={`cal-ico${
+                                col.icon === "whatsapp" ? " is-wa" : ""
+                              }${col.icon === "n8n" ? " is-n8n" : ""}`}
+                            >
+                              {col.icon === "meet" && <IcoMeet />}
+                              {col.icon === "whatsapp" && <IcoWhatsApp />}
+                              {col.icon === "n8n" && <IcoN8n />}
+                            </span>
+                          )}
+                          <p>{col.label}</p>
+                          {col.avatar && (
+                            <span className="cal-ava">
+                              <Image
+                                src={col.avatar}
+                                alt=""
+                                width={22}
+                                height={22}
+                                className="w-full h-full object-cover"
+                              />
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </motion.div>
+
+          <motion.div variants={fadeUp} className="mt-12">
+            <p className="text-gray-500 mb-5">
+              Tout commence par l&apos;audit. 30 minutes, et vous savez ce qui
+              est automatisable chez vous.
+            </p>
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 bg-gray-900 text-white pl-8 pr-6 py-4 rounded-full text-base font-semibold hover:bg-gray-700 transition-colors shadow-sm"
+            >
+              Réserver l&apos;audit
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </motion.div>
         </motion.div>
       </div>
     </section>
@@ -547,18 +818,18 @@ const cases = [
     client: "Sabine C., courtière en assurance",
     avatar: "/sabine-c.jpg",
     problem:
-      "Pour chaque client, Sabine devait ouvrir 5 PDF de compagnies différentes et chercher les mêmes informations à des endroits différents dans chaque contrat. 40 minutes par comparatif, à jongler entre les documents.",
+      "Pour chaque client, Sabine ouvrait 5 PDF de compagnies différentes et cherchait les mêmes garanties à un endroit différent dans chaque contrat. 40 minutes par comparatif.",
     solution:
-      "Un outil qui prend les PDF sélectionnés par Sabine et les fusionne en un seul comparatif. Toutes les garanties alignées au même endroit, sur un seul document, prêt à envoyer au client.",
+      "Un outil qui fusionne ses PDF en un seul comparatif. Toutes les garanties alignées, sur un seul document, prêt à envoyer au client.",
     stats: [{ value: "40→5", unit: "min", caption: "par comparatif" }],
   },
   {
     client: "Pascal D., courtier en assurance vie",
     avatar: "/pascal-d.jpg",
     problem:
-      "Pascal envoyait un email pour demander les pièces, puis relançait 2 à 3 fois par client. Les documents arrivaient en pièce jointe, se perdaient dans la boîte mail, et certains dossiers restaient bloqués des semaines.",
+      "Pascal relançait 2 à 3 fois par client pour obtenir les pièces. Les documents se perdaient dans sa boîte mail et certains dossiers restaient bloqués des semaines.",
     solution:
-      "Un portail simple où chaque client voit la liste des pièces à fournir et les dépose lui-même. Le portail relance automatiquement tant que le dossier est incomplet. Pascal voit en un clic quels dossiers sont complets et lesquels attendent.",
+      "Un portail où chaque client dépose lui-même ses pièces, avec relance automatique tant que le dossier est incomplet. Pascal voit en un coup d'œil ce qui manque.",
     stats: [
       { value: "2×", unit: "", caption: "plus rapide à collecter" },
       { value: "45", unit: "min", caption: "gagnées par jour" },
@@ -568,7 +839,7 @@ const cases = [
 
 function CaseStudies() {
   return (
-    <section className="py-20 lg:py-28" id="realisations">
+    <section className="py-14 lg:py-28" id="realisations">
       <div className="max-w-5xl mx-auto px-6 lg:px-8">
         <motion.div
           initial="hidden"
@@ -594,8 +865,7 @@ function CaseStudies() {
             variants={fadeUp}
             className="mt-4 text-lg text-gray-500 max-w-xl"
           >
-            Quelques exemples de missions menées pour accélérer l&apos;exécution
-            et réduire le temps perdu.
+            Deux missions récentes, avec les chiffres.
           </motion.p>
 
           <div className="mt-14 space-y-8">
@@ -671,7 +941,7 @@ function CaseStudies() {
 
 function Testimonial() {
   return (
-    <section className="py-16 lg:py-20 bg-gray-50">
+    <section className="py-12 lg:py-20 bg-gray-50">
       <div className="max-w-3xl mx-auto px-6 lg:px-8">
         <motion.div
           initial="hidden"
@@ -737,9 +1007,8 @@ function FinalCTA() {
             variants={fadeUp}
             className="mt-5 text-lg text-gray-400 max-w-xl mx-auto leading-relaxed"
           >
-            On fait le point sur vos outils, vos process et vos points de
-            friction. Vous repartez avec une vision claire des gains possibles et
-            des actions prioritaires.
+            On fait le point sur vos outils et vos points de friction. Vous
+            repartez avec une vision claire des gains possibles.
           </motion.p>
 
           <motion.div

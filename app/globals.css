@@ -134,40 +134,49 @@ button:focus-visible {
 .scard li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: #4B5563; line-height: 1.55; padding: 13px 0; border-top: 1px solid #F1F1F4 }
 .scard li svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; color: #3E55D8 }
 
-/* ─── Méthode · timeline interactive ───────────────────────── */
-.method-timeline { position: relative }
-.mt-track { position: absolute; left: 23px; top: 24px; bottom: 24px; width: 2px; background: rgba(255, 255, 255, 0.10); border-radius: 2px; overflow: hidden }
-.mt-fill { position: absolute; inset: 0 0 auto 0; height: 0; background: linear-gradient(180deg, #3E55D8 0%, #7C8DF0 50%, #B8A9FF 100%); border-radius: 2px; transition: height 1.6s cubic-bezier(0.16, 1, 0.3, 1) }
-.method-timeline.run .mt-fill { height: 100% }
-.mt-step { position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 24px; padding-bottom: 20px }
-.mt-step:last-child { padding-bottom: 0 }
-.mt-rail { display: flex; justify-content: center }
-.mt-node {
-  position: relative; z-index: 2;
-  width: 48px; height: 48px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 15px; font-weight: 700;
-  background: #18181B;
-  border: 1.5px solid rgba(255, 255, 255, 0.14);
-  transition: border-color 0.35s, background 0.35s, box-shadow 0.35s, transform 0.35s;
-}
-.mt-num { background: linear-gradient(135deg, #3E55D8 0%, #7C8DF0 50%, #B8A9FF 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; font-style: normal; transition: -webkit-text-fill-color 0.35s, color 0.35s }
-.mt-step.lit .mt-node, .mt-step:hover .mt-node { border-color: transparent; background: linear-gradient(135deg, #3E55D8 0%, #7C8DF0 60%, #B8A9FF 100%); box-shadow: 0 6px 22px rgba(62, 85, 216, 0.45) }
-.mt-step.lit .mt-num, .mt-step:hover .mt-num { background: none; -webkit-text-fill-color: #fff; color: #fff }
-.mt-step:hover .mt-node { transform: scale(1.06) }
-.mt-card { background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 18px 24px; transition: background 0.3s, border-color 0.3s, transform 0.3s, box-shadow 0.3s }
-.mt-step:hover .mt-card { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.16); transform: translateX(4px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25) }
-.mt-card-head { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 8px }
-.mt-card-head h3 { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.01em }
-.mt-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #9CA3AF; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 9999px; padding: 4px 12px; transition: color 0.3s, border-color 0.3s }
-.mt-step.lit .mt-tag, .mt-step:hover .mt-tag { color: #B8A9FF; border-color: rgba(184, 169, 255, 0.4) }
-.mt-card p { font-size: 16px; color: #9CA3AF; line-height: 1.6; max-width: 512px; margin: 0 }
-@media (max-width: 768px) {
-  .mt-step { grid-template-columns: 44px 1fr; gap: 16px }
-  .mt-track { left: 21px }
-  .mt-node { width: 44px; height: 44px; font-size: 14px }
-  .mt-card { padding: 16px 18px }
+/* ─── Déroulé · vraie grille de calendrier ───────────── */
+.cal { border: 1px solid #DEDBD2; border-radius: 12px; background: #fff; overflow: hidden }
+.cal-grid { display: grid; grid-template-columns: repeat(6, 1fr); list-style: none; margin: 0; padding: 0 }
+
+.cal-col { border-left: 1px solid #E7E4DB }
+.cal-col:first-child { border-left: none }
+
+/* bandeau d'en-tete facon semaine d'agenda */
+.cal-head { padding: 11px 6px; text-align: center; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6E6B61; background: #FAF9F5; border-bottom: 1px solid #DEDBD2; white-space: nowrap }
+.cal-col.is-last .cal-head { color: #137333; background: #F1F8F3 }
+
+/* creneaux horizontaux : c'est ca qui fait lire "calendrier" */
+.cal-body { position: relative; display: flow-root; min-height: 364px; background-image: repeating-linear-gradient(to bottom, #EDEAE1 0px, #EDEAE1 1px, transparent 1px, transparent 52px) }
+.cal-col.is-last .cal-body { background-color: rgba(52, 168, 83, 0.035) }
+
+.cal-ev { display: flow-root; margin: 0 4px }
+
+/* un evenement d'agenda : pave teinte + liseret couleur a gauche */
+.cal-card { position: relative; display: flex; align-items: flex-start; gap: 7px; background: #EDF1FD; border-left: 3px solid var(--brand); border-radius: 4px; padding: 7px 8px; min-height: 45px; transition: filter 0.25s, transform 0.25s }
+.cal-card:hover { filter: brightness(0.975); transform: translateY(-1px) }
+.cal-card.has-ico p { padding-right: 13px }
+.cal-card p { flex: 1; min-width: 0; margin: 0; font-size: 12px; font-weight: 600; color: #1C2F8C; line-height: 1.3 }
+.cal-ev.is-green .cal-card { background: #E7F4EB; border-left-color: #34A853 }
+.cal-ev.is-green .cal-card p { color: #12602C }
+
+.cal-ava { display: block; width: 20px; height: 20px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: #DDE3F6; margin-top: 1px }
+
+.cal-ico { position: absolute; top: -10px; right: -9px; z-index: 3; width: 28px; height: 28px; border-radius: 8px; background: #fff; box-shadow: 0 4px 12px -3px rgba(24, 24, 27, 0.32); display: flex; align-items: center; justify-content: center }
+.cal-ico svg { display: block; width: 15px; height: 15px }
+.cal-ico.is-n8n svg { width: 20px; height: 20px }
+.cal-col.is-last .cal-ico { right: 0 }
+.cal-ico.is-wa { background: #25D366; border-radius: 50%; color: #fff }
+.cal-ico.is-wa svg { width: 16px; height: 16px }
+
+
+@media (max-width: 1000px) {
+  .cal-grid { display: flex; flex-direction: column }
+  .cal-col { border-left: none; border-top: 1px solid #E7E4DB }
+  .cal-col:first-child { border-top: none }
+  .cal-head { text-align: left; padding: 11px 14px }
+  .cal-body { min-height: 0; background-image: none; padding: 10px 14px 14px }
+  .cal-col.is-last .cal-body { background-color: transparent }
+  .cal-ev { margin: 0 !important; margin-top: 0 !important }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -181,4 +190,14 @@ button:focus-visible {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Section « Un dossier, deux écrans » : flash bleu sur les lignes du dossier
+   suivi quand on change d'étape, pour montrer la mise à jour automatique. */
+@keyframes crm-flash {
+  from { background-color: rgba(127, 168, 255, 0.32); }
+}
+.crm-flash { animation: crm-flash 900ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .crm-flash { animation: none; }
 }
